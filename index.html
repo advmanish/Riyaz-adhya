@@ -1,0 +1,2260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Adhya's Riyaz — Hindustani Classical Music Studio ✨</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            plum: {
+              950: '#1E0A36',
+              900: '#2B104A',
+              800: '#431C69',
+              700: '#5B21B6',
+              600: '#6D28D9',
+              100: '#E9DCFA',
+              50: '#F3ECFF',
+            },
+            lavender: {
+              700: '#5B21B6',
+              600: '#6D28D9',
+              500: '#8B5CF6',
+              400: '#B794E6',
+              300: '#C7A8F2',
+              200: '#DEC9F7',
+              100: '#E9DCFA',
+              50: '#F3ECFF',
+            },
+            blush: {
+              700: '#8F1254',
+              600: '#C2185B',
+              500: '#DB2777',
+              400: '#E086B8',
+              300: '#F2B5D4',
+              200: '#F4D2EA',
+              100: '#F9E1F1',
+              50: '#FDF0F8',
+            },
+          },
+          fontFamily: {
+            sans: ['Quicksand', 'sans-serif'],
+            script: ['Pacifico', 'cursive'],
+          },
+          boxShadow: {
+            pastel: '0 8px 28px -6px rgba(76, 29, 149, 0.18), 0 4px 12px -4px rgba(194, 24, 91, 0.12)',
+            portrait: '0 0 0 3px #F3ECFF, 0 0 22px rgba(194, 24, 91, 0.40), 0 6px 16px rgba(76, 29, 149, 0.30)',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      background: linear-gradient(135deg, #D8C4F5 0%, #E6D4FC 45%, #F4D2EA 100%);
+      color: #1E0A36;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Rich lavender-to-rose-pink header */
+    .lavender-header {
+      background: linear-gradient(135deg, #C7A8F2 0%, #E2B8F5 55%, #F2B5D4 100%);
+    }
+
+    /* Dreamy top pastel ribbon */
+    .pastel-ribbon-top {
+      background: linear-gradient(90deg, #C2185B 0%, #7C3AED 35%, #DB2777 70%, #5B21B6 100%);
+      height: 5px;
+    }
+
+    /* Adhya's prominent circular portrait frame */
+    .portrait-ring {
+      background: linear-gradient(135deg, #5B21B6 0%, #C2185B 55%, #DB2777 100%);
+      padding: 4px;
+      border-radius: 9999px;
+      box-shadow: 0 8px 24px rgba(194, 24, 91, 0.36), 0 3px 12px rgba(76, 29, 149, 0.30);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .portrait-ring:hover {
+      transform: scale(1.04);
+      box-shadow: 0 10px 28px rgba(194, 24, 91, 0.48), 0 4px 16px rgba(76, 29, 149, 0.38);
+    }
+    .portrait-inner {
+      background: #F3ECFF;
+      padding: 3px;
+      border-radius: 9999px;
+      width: 100%;
+      height: 100%;
+    }
+    .portrait-img {
+      width: 100%;
+      height: 100%;
+      border-radius: 9999px;
+      object-fit: cover;
+      object-position: 50% 18%;
+      display: block;
+    }
+
+    /* Custom lavender-pink range sliders */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      background: linear-gradient(90deg, #B794E6, #E086B8);
+      height: 7px;
+      border-radius: 9999px;
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #C2185B, #5B21B6);
+      border: 2.5px solid #F3ECFF;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(76, 29, 149, 0.4);
+      transition: transform 0.15s ease;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.15);
+    }
+
+    /* Lavender-Tinted Pearl & Berry-Plum Harmonium Keyboard */
+    .harmonium-container {
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: manipulation;
+    }
+    .key-white {
+      background: linear-gradient(180deg, #F3ECFF 0%, #EADDFD 85%, #DCC8F9 100%);
+      border: 1px solid #B794E6;
+      border-bottom-left-radius: 10px;
+      border-bottom-right-radius: 10px;
+      box-shadow: 0 4px 6px rgba(76, 29, 149, 0.14);
+      transition: background 0.07s, transform 0.07s, box-shadow 0.07s;
+    }
+    .key-white.active, .key-white:active {
+      background: linear-gradient(180deg, #F2B5D4 0%, #E086B8 65%, #C7A8F2 100%);
+      transform: translateY(2px);
+      box-shadow: 0 1px 3px rgba(194, 24, 91, 0.35);
+    }
+    .key-black {
+      background: linear-gradient(180deg, #4A154B 0%, #320C36 80%, #1E0624 100%);
+      border: 1px solid #8F1254;
+      border-bottom-left-radius: 8px;
+      border-bottom-right-radius: 8px;
+      box-shadow: 0 4px 8px rgba(30, 10, 54, 0.45);
+      transition: background 0.07s, transform 0.07s;
+    }
+    .key-black.active, .key-black:active {
+      background: linear-gradient(180deg, #DB2777 0%, #7C3AED 100%);
+      transform: translateY(2px);
+    }
+
+    /* Subtle floating animation for decorative accents */
+    @keyframes floatSoft {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+    .float-soft {
+      animation: floatSoft 3.6s ease-in-out infinite;
+    }
+
+    /* Soft lavender scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #DEC9F7;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #9B6EE0;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #7C3AED;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans antialiased">
+  <!-- Decorative Pastel Gradient Top Bar -->
+  <div class="pastel-ribbon-top w-full"></div>
+
+  <!-- Sticky Lavender-to-Pink Header -->
+  <header class="sticky top-0 z-40 lavender-header shadow-pastel border-b-2 border-lavender-400">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand: Adhya's Large, Clearly Visible Circular Portrait Logo + Title -->
+      <div class="flex items-center gap-4">
+        <button id="open-portrait-modal" title="View Adhya's Portrait" class="relative group focus:outline-none shrink-0">
+          <div class="portrait-ring w-[90px] h-[90px] sm:w-[112px] sm:h-[112px]">
+            <div class="portrait-inner">
+              <img
+                id="header-adhya-photo"
+                src="1000833696.jpg"
+                alt="Adhya"
+                class="portrait-img"
+                onerror="this.src='https://placehold.co/220x220/E9DCFA/2B104A?text=Adhya'"
+              />
+            </div>
+          </div>
+          <!-- Cute Sparkle / Music Note Badge at bottom-right -->
+          <span class="absolute bottom-0 right-0 w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-gradient-to-br from-blush-600 to-lavender-700 text-white text-xs sm:text-sm flex items-center justify-center shadow-md border-2 border-lavender-50 float-soft">
+            🎶
+          </span>
+        </button>
+
+        <div>
+          <h1 class="font-script text-3xl sm:text-4xl tracking-wide text-plum-950 drop-shadow-sm leading-tight pb-0.5">
+            Adhya's Riyaz
+          </h1>
+          <p class="text-xs sm:text-sm text-plum-800 font-bold tracking-wide">
+            Hindustani Classical Music Studio ✨
+          </p>
+        </div>
+      </div>
+
+      <!-- Global Shruti (Sa) Selector + Mini Accompaniment Toggles + Streak -->
+      <div class="flex flex-wrap items-center gap-2 sm:gap-2.5">
+        <!-- Shruti Selector (C3 to B4, default C4) -->
+        <div class="flex items-center bg-lavender-100/90 rounded-2xl px-3 py-1.5 border border-lavender-400 gap-2 shadow-sm">
+          <label for="global-shruti" class="text-xs font-bold text-blush-700 whitespace-nowrap">Sa (Scale):</label>
+          <select id="global-shruti" class="bg-transparent text-xs sm:text-sm font-bold text-plum-950 focus:outline-none cursor-pointer pr-1">
+              <option value="A4">A4 (Safed 6)</option>
+              <option value="A#4">A#4 (Kali 5)</option>
+              <option value="B4">B4 (Safed 7)</option>
+            </optgroup>
+            <optgroup label="Medium / Lower (Octave 3)">
+              <option value="C3">C3 (Safed 1)</option>
+              <option value="C#3">C#3 (Kali 1)</option>
+              <option value="D3">D3 (Safed 2)</option>
+              <option value="D#3">D#3 (Kali 2)</option>
+              <option value="E3">E3 (Safed 3)</option>
+              <option value="F3">F3 (Safed 4)</option>
+              <option value="F#3">F#3 (Kali 3)</option>
+              <option value="G3">G3 (Safed 5)</option>
+              <option value="G#3">G#3 (Kali 4)</option>
+              <option value="A3">A3 (Safed 6)</option>
+              <option value="A#3">A#3 (Kali 5)</option>
+              <option value="B3">B3 (Safed 7)</option>
+            </optgroup>
+          </select>
+        </div>
+
+        <!-- Persistent Mini Tanpura & Tabla Toggles -->
+        <div class="flex items-center gap-1.5">
+          <button id="mini-tanpura-btn" title="Toggle Tanpura Drone" class="px-3 py-1.5 rounded-2xl text-xs font-bold border border-lavender-400 bg-lavender-100 hover:bg-lavender-200 text-plum-950 transition flex items-center gap-1.5 shadow-sm">
+            <span id="mini-tanpura-dot" class="w-2.5 h-2.5 rounded-full bg-lavender-400"></span>
+            Tanpura
+          </button>
+          <button id="mini-tabla-btn" title="Toggle Tabla Taal" class="px-3 py-1.5 rounded-2xl text-xs font-bold border border-blush-400 bg-lavender-100 hover:bg-blush-200 text-plum-950 transition flex items-center gap-1.5 shadow-sm">
+            <span id="mini-tabla-dot" class="w-2.5 h-2.5 rounded-full bg-blush-400"></span>
+            Tabla
+          </button>
+        </div>
+
+        <!-- Daily Practice Timer & Streak Badge -->
+        <div class="hidden md:flex items-center gap-2 bg-lavender-100/90 px-3 py-1.5 rounded-2xl border border-blush-400 text-xs font-bold text-plum-950">
+          <span title="Daily Streak">⭐ <strong id="header-streak" class="text-blush-700">1</strong>d</span>
+          <span class="text-lavender-400">•</span>
+          <span title="Today's Riyaz Time">⏱ <strong id="header-timer" class="text-plum-700">00:00</strong></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bubbly Pill Navigation Tabs -->
+    <nav class="bg-lavender-200/80 border-t border-lavender-400/70 py-2">
+      <div class="max-w-7xl mx-auto px-3 sm:px-6 flex items-center gap-2 overflow-x-auto">
+        <button data-tab="studio" class="nav-tab px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-gradient-to-r from-blush-600 to-lavender-700 text-white shadow-sm whitespace-nowrap transition">
+          🎙️ Practice Studio
+        </button>
+        <button data-tab="accompaniment" class="nav-tab px-4 py-2 rounded-full text-xs sm:text-sm font-bold text-plum-900 hover:bg-lavender-100 whitespace-nowrap transition">
+          🪘 Tanpura & Tabla
+        </button>
+        <button data-tab="harmonium" class="nav-tab px-4 py-2 rounded-full text-xs sm:text-sm font-bold text-plum-900 hover:bg-lavender-100 whitespace-nowrap transition">
+          🎹 Harmonium
+        </button>
+        <button data-tab="progress" class="nav-tab px-4 py-2 rounded-full text-xs sm:text-sm font-bold text-plum-900 hover:bg-lavender-100 whitespace-nowrap transition">
+          🌸 Adhya's Riyaz Log
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Adhya's Portrait Modal (240px x 240px) -->
+  <div id="portrait-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-plum-950/60 backdrop-blur-sm p-4">
+    <div class="bg-lavender-100 rounded-[28px] max-w-sm w-full p-6 shadow-2xl border-2 border-lavender-400 text-center relative overflow-hidden">
+      <button id="close-portrait-modal" class="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-lavender-200 hover:bg-blush-300 text-plum-950 font-bold text-sm flex items-center justify-center transition">
+        ✕
+      </button>
+
+      <div class="text-xs font-bold uppercase tracking-widest text-blush-700 mb-3">✨ Rising Classical Star ✨</div>
+
+      <div class="mx-auto w-[240px] h-[240px] portrait-ring mb-4">
+        <div class="portrait-inner">
+          <img
+            id="modal-adhya-photo"
+            src="1000833696.jpg"
+            alt="Adhya"
+            class="portrait-img"
+            onerror="this.src='https://placehold.co/300x300/E9DCFA/2B104A?text=Adhya'"
+          />
+        </div>
+      </div>
+
+      <h3 class="font-script text-2xl text-plum-950 mb-1">
+        Keep shining, Adhya! ✨🎶
+      </h3>
+      <p class="text-xs text-plum-800 font-semibold mb-5">
+        Every Swara you practice makes your voice sweeter and stronger. 🌸
+      </p>
+
+      <div class="flex items-center justify-center gap-2.5">
+        <label for="change-photo-input" class="cursor-pointer px-4 py-2 rounded-full bg-lavender-200 hover:bg-lavender-300 text-plum-950 border border-lavender-400 text-xs font-bold transition">
+          📷 Change Photo
+        </label>
+        <input id="change-photo-input" type="file" accept="image/*" class="hidden" />
+        <button id="close-portrait-btn" class="px-5 py-2 rounded-full bg-gradient-to-r from-blush-600 to-lavender-700 text-white text-xs font-bold shadow-sm hover:opacity-95 transition">
+          Back to Riyaz 💖
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Banner (No alert() used anywhere) -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Main Content Container -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-5">
+
+    <!-- ==================== TAB 1: PRACTICE STUDIO ==================== -->
+    <section id="tab-studio" class="tab-panel space-y-5">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+
+        <!-- Left Sidebar: Exercise & Raga Library -->
+        <aside class="lg:col-span-4 bg-lavender-100 rounded-[24px] shadow-pastel border-2 border-lavender-400 p-4 flex flex-col gap-3">
+          <div class="flex items-center justify-between">
+            <h2 class="text-lg font-bold text-plum-950 flex items-center gap-1.5">
+              <span>🎵</span> Riyaz Library
+            </h2>
+            <span id="sa-hz-badge" class="text-xs font-bold bg-lavender-200 text-blush-700 border border-blush-400 px-2.5 py-0.5 rounded-full">
+              Sa = 261.6 Hz
+            </span>
+          </div>
+
+          <!-- Category Filter Pills -->
+          <div class="flex gap-1.5 bg-lavender-200 p-1 rounded-2xl border border-lavender-400">
+            <button data-cat="sadhana" class="cat-btn flex-1 py-1.5 text-xs font-bold rounded-xl bg-gradient-to-r from-blush-600 to-lavender-700 text-white shadow-sm transition">Swar Sadhana</button>
+            <button data-cat="alankar" class="cat-btn flex-1 py-1.5 text-xs font-bold rounded-xl text-plum-900 hover:bg-lavender-100 transition">Alankars</button>
+            <button data-cat="raga" class="cat-btn flex-1 py-1.5 text-xs font-bold rounded-xl text-plum-900 hover:bg-lavender-100 transition">Ragas</button>
+          </div>
+
+          <!-- Exercise List -->
+          <div id="exercise-list" class="space-y-2 max-h-[260px] lg:max-h-[360px] overflow-y-auto pr-1">
+            <!-- Populated dynamically by JS -->
+          </div>
+
+          <!-- Raga / Exercise Details Card -->
+          <div id="exercise-info-card" class="mt-auto bg-lavender-200 rounded-2xl p-3.5 border border-lavender-400 text-xs space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <span id="info-title" class="font-bold text-plum-950 text-sm">Long Sa Hold</span>
+              <span id="info-tag" class="px-2.5 py-0.5 rounded-full bg-blush-600 text-white font-bold text-[10px]">Swar Sadhana</span>
+            </div>
+            <p id="info-desc" class="text-plum-800 leading-relaxed font-semibold">
+              Steady vocal foundation holding Madhya Sa for breath control and pitch stability.
+            </p>
+            <div id="raga-meta-grid" class="hidden grid-cols-2 gap-1.5 pt-2 border-t border-lavender-400 text-[11px]">
+              <div><span class="text-plum-800">Thaat:</span> <strong id="meta-thaat" class="text-plum-950">-</strong></div>
+              <div><span class="text-plum-800">Prahar:</span> <strong id="meta-time" class="text-plum-950">-</strong></div>
+              <div><span class="text-plum-800">Vadi/Samvadi:</span> <strong id="meta-vadi" class="text-plum-950">-</strong></div>
+              <div class="col-span-2"><span class="text-plum-800">Pakad:</span> <strong id="meta-pakad" class="text-blush-700 font-mono">-</strong></div>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Right Main Area: Pitch Monitor Canvas & Controls -->
+        <div class="lg:col-span-8 flex flex-col gap-4">
+          <!-- Live Pitch HUD -->
+          <div class="bg-lavender-100 rounded-[24px] shadow-pastel border-2 border-lavender-400 p-3.5 sm:p-4 grid grid-cols-2 sm:grid-cols-4 gap-3 items-center">
+            <!-- Current Swara -->
+            <div class="flex items-center gap-2.5">
+              <div id="hud-swara-circle" class="w-12 h-12 rounded-2xl bg-lavender-200 border-2 border-blush-400 flex items-center justify-center text-xl font-bold text-plum-950 shrink-0">
+                --
+              </div>
+              <div class="min-w-0">
+                <div class="text-[10px] uppercase tracking-wider text-plum-800 font-bold">Detected Swara</div>
+                <div id="hud-swara-name" class="text-sm font-bold text-plum-950 truncate">Waiting...</div>
+              </div>
+            </div>
+
+            <!-- Frequency -->
+            <div>
+              <div class="text-[10px] uppercase tracking-wider text-plum-800 font-bold">Pitch (Hz)</div>
+              <div id="hud-hz" class="text-lg font-mono font-bold text-plum-950">-- Hz</div>
+            </div>
+
+            <!-- Cents Gauge -->
+            <div>
+              <div class="flex justify-between text-[10px] font-bold text-plum-800 uppercase mb-1">
+                <span>Flat</span>
+                <span id="hud-cents-val" class="text-plum-950 font-mono">0 ¢</span>
+                <span>Sharp</span>
+              </div>
+              <div class="relative h-2.5 bg-lavender-200 rounded-full overflow-hidden border border-lavender-400">
+                <div class="absolute left-1/2 top-0 bottom-0 w-0.5 bg-plum-800 -translate-x-1/2"></div>
+                <div id="hud-cents-needle" class="absolute top-0 bottom-0 w-2.5 rounded-full bg-blush-600 transition-all duration-75" style="left: calc(50% - 5px);"></div>
+              </div>
+            </div>
+
+            <!-- Accuracy Score + Cute Feedback Badge -->
+            <div class="text-right sm:text-left">
+              <div class="text-[10px] uppercase tracking-wider text-plum-800 font-bold">Riyaz Accuracy</div>
+              <div class="flex items-center justify-end sm:justify-start gap-1.5 flex-wrap">
+                <span id="hud-accuracy" class="text-xl font-bold text-emerald-700">--%</span>
+                <span id="hud-status-badge" class="text-[10px] px-2 py-0.5 rounded-full bg-lavender-700 text-white font-bold">Ready 🌸</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Rich Pastel-Lavender Scrolling Pitch Graph Canvas Card -->
+          <div class="bg-lavender-100 rounded-[24px] shadow-pastel border-2 border-lavender-400 overflow-hidden relative">
+            <div class="flex items-center justify-between px-4 py-2.5 bg-lavender-200 border-b border-lavender-400 text-xs text-plum-800">
+              <div class="flex items-center gap-2">
+                <span class="font-bold text-plum-950">✨ Pitch Monitor</span>
+                <span class="hidden sm:inline text-lavender-400">|</span>
+                <span class="hidden sm:inline text-[11px] font-semibold">Emerald = Sweet Sur! • Magenta = Close • Plum = Adjust</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span id="mic-status-pill" class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-lavender-100 text-plum-900 border border-lavender-400">
+                  Mic Off
+                </span>
+              </div>
+            </div>
+
+            <!-- Responsive Canvas Wrapper -->
+            <div id="canvas-wrapper" class="relative w-full h-[290px] sm:h-[330px] bg-[#DFCEF8]">
+              <canvas id="pitch-canvas" class="block w-full h-full"></canvas>
+            </div>
+
+            <!-- Virtual Voice Test Slider Bar -->
+            <div id="virtual-voice-bar" class="px-4 py-2.5 bg-lavender-200 border-t border-lavender-400 flex flex-wrap items-center justify-between gap-3 text-xs text-plum-950">
+              <div class="flex items-center gap-2">
+                <label class="flex items-center gap-1.5 cursor-pointer select-none">
+                  <input type="checkbox" id="virtual-voice-toggle" class="accent-blush-600 w-4 h-4 rounded cursor-pointer" />
+                  <span class="font-bold text-plum-950">Virtual Voice Test Slider</span>
+                </label>
+                <span id="mic-fallback-msg" class="hidden text-[11px] font-bold text-blush-700">(Mic unavailable — slide to test! 🎶)</span>
+              </div>
+              <div id="virtual-voice-controls" class="hidden flex-1 max-w-xs flex items-center gap-2">
+                <span class="text-[10px] font-mono font-bold text-plum-950">Sa</span>
+                <input type="range" id="virtual-pitch-slider" min="-1" max="13" step="0.05" value="0" class="flex-1" />
+                <span class="text-[10px] font-mono font-bold text-plum-950">Sa'</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Playback & Practice Controls -->
+          <div class="bg-lavender-100 rounded-[24px] shadow-pastel border-2 border-lavender-400 p-4 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <!-- Primary Action Buttons -->
+              <div class="flex flex-wrap items-center gap-2">
+                <button id="btn-listen" class="px-4 py-2.5 rounded-2xl bg-blush-600 hover:bg-blush-700 text-white font-bold text-sm shadow-sm transition flex items-center gap-2">
+                  <span>🔊</span> <span id="btn-listen-text">Play Reference</span>
+                </button>
+                <button id="btn-practice" class="px-4 py-2.5 rounded-2xl bg-gradient-to-r from-lavender-700 to-blush-600 hover:opacity-95 text-white font-bold text-sm shadow-sm transition flex items-center gap-2">
+                  <span>🎙️</span> <span id="btn-practice-text">Sing & Practice</span>
+                </button>
+                <button id="btn-stop" class="px-3.5 py-2.5 rounded-2xl bg-lavender-200 hover:bg-lavender-300 text-plum-950 border border-lavender-400 font-bold text-sm transition">
+                  ⏹ Stop
+                </button>
+              </div>
+
+              <!-- Toggles: Loop & Auto Accompaniment -->
+              <div class="flex flex-wrap items-center gap-3 text-xs font-bold text-plum-900">
+                <label class="flex items-center gap-1.5 cursor-pointer select-none">
+                  <input type="checkbox" id="chk-loop" checked class="accent-lavender-700 w-4 h-4 rounded cursor-pointer" />
+                  <span>Loop</span>
+                </label>
+                <label class="flex items-center gap-1.5 cursor-pointer select-none">
+                  <input type="checkbox" id="chk-auto-tanpura" checked class="accent-lavender-700 w-4 h-4 rounded cursor-pointer" />
+                  <span>Auto Tanpura</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Tempo / Laya Slider -->
+            <div class="flex flex-wrap items-center gap-3 pt-2 border-t border-lavender-400/60">
+              <div class="flex items-center gap-2 min-w-[140px]">
+                <span class="text-xs font-bold text-plum-800">Laya (Tempo):</span>
+                <span id="bpm-display" class="text-sm font-mono font-bold text-plum-950">80 BPM</span>
+              </div>
+              <input type="range" id="studio-bpm" min="40" max="180" value="80" class="flex-1 min-w-[150px]" />
+              <span id="laya-badge" class="text-xs font-bold px-3 py-1 rounded-full bg-blush-600 text-white">
+                Madhya Laya
+              </span>
+            </div>
+
+            <!-- Visual Swara Notation Strip -->
+            <div class="pt-2 border-t border-lavender-400/60">
+              <div class="text-[11px] uppercase tracking-wider text-plum-800 font-bold mb-2">
+                Swara Notation (Bhatkhande)
+              </div>
+              <div id="notation-strip" class="flex flex-wrap gap-1.5">
+                <!-- Populated dynamically -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: TANPURA & TABLA ==================== -->
+    <section id="tab-accompaniment" class="tab-panel hidden">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+        <!-- Electronic Tanpura Card -->
+        <div class="bg-lavender-100 rounded-[24px] shadow-pastel border-2 border-lavender-400 p-5 sm:p-6 flex flex-col justify-between gap-5">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <div>
+                <h2 class="text-xl font-bold text-plum-950">🎻 Electronic Tanpura</h2>
+                <p class="text-xs text-plum-800 font-semibold">4-string synthesized acoustic drone synced to Adhya's Sa</p>
+              </div>
+              <button id="tanpura-toggle-btn" class="px-5 py-2.5 rounded-2xl bg-gradient-to-r from-lavender-700 to-blush-600 hover:opacity-95 text-white font-bold text-sm shadow transition flex items-center gap-2">
+                <span id="tanpura-play-icon">▶</span> <span id="tanpura-play-label">Start Drone</span>
+              </button>
+            </div>
+
+            <!-- 4 String Visualizer -->
+            <div class="grid grid-cols-4 gap-2.5 my-5 bg-lavender-200 p-4 rounded-2xl border border-lavender-400">
+              <div id="t-str-0" class="tanpura-string text-center py-3 rounded-2xl bg-lavender-100 border border-lavender-400 transition-all">
+                <div class="text-[10px] uppercase text-plum-800 font-bold">String 1</div>
+                <div id="t-str-0-label" class="text-lg font-bold text-plum-950 mt-0.5">Pa</div>
+                <div class="h-1.5 w-8 mx-auto mt-2 rounded-full bg-lavender-300 string-bar"></div>
+              </div>
+              <div id="t-str-1" class="tanpura-string text-center py-3 rounded-2xl bg-lavender-100 border border-lavender-400 transition-all">
+                <div class="text-[10px] uppercase text-plum-800 font-bold">String 2</div>
+                <div class="text-lg font-bold text-plum-950 mt-0.5">Sa'</div>
+                <div class="h-1.5 w-8 mx-auto mt-2 rounded-full bg-lavender-300 string-bar"></div>
+              </div>
+              <div id="t-str-2" class="tanpura-string text-center py-3 rounded-2xl bg-lavender-100 border border-lavender-400 transition-all">
+                <div class="text-[10px] uppercase text-plum-800 font-bold">String 3</div>
+                <div class="text-lg font-bold text-plum-950 mt-0.5">Sa'</div>
+                <div class="h-1.5 w-8 mx-auto mt-2 rounded-full bg-lavender-300 string-bar"></div>
+              </div>
+              <div id="t-str-3" class="tanpura-string text-center py-3 rounded-2xl bg-lavender-100 border border-lavender-400 transition-all">
+                <div class="text-[10px] uppercase text-plum-800 font-bold">String 4</div>
+                <div class="text-lg font-bold text-plum-950 mt-0.5">Sa</div>
+                <div class="h-1.5 w-8 mx-auto mt-2 rounded-full bg-lavender-300 string-bar"></div>
+              </div>
+            </div>
+
+            <!-- Tanpura Controls -->
+            <div class="space-y-4">
+              <div>
+                <label class="block text-xs font-bold text-plum-800 mb-1.5">First String Tuning</label>
+                <div class="grid grid-cols-3 gap-2">
+                  <button data-tuning="Pa" class="tanpura-tuning-btn py-2 rounded-2xl text-xs font-bold bg-gradient-to-r from-lavender-700 to-blush-600 text-white shadow-sm transition">Pa (Pancham)</button>
+                  <button data-tuning="Ma" class="tanpura-tuning-btn py-2 rounded-2xl text-xs font-bold bg-lavender-200 text-plum-950 border border-lavender-400 hover:bg-blush-200 transition">Ma (Madhyam)</button>
+                  <button data-tuning="Ni" class="tanpura-tuning-btn py-2 rounded-2xl text-xs font-bold bg-lavender-200 text-plum-950 border border-lavender-400 hover:bg-blush-200 transition">Ni (Nishad)</button>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <div class="flex justify-between text-xs font-bold text-plum-800 mb-1">
+                    <span>Pluck Speed</span>
+                    <span id="tanpura-speed-val" class="font-mono text-plum-950">Medium</span>
+                  </div>
+                  <input type="range" id="tanpura-speed" min="0.55" max="1.35" step="0.05" value="0.90" class="w-full" />
+                </div>
+                <div>
+                  <div class="flex justify-between text-xs font-bold text-plum-800 mb-1">
+                    <span>Volume</span>
+                    <span id="tanpura-vol-val" class="font-mono text-plum-950">65%</span>
+                  </div>
+                  <input type="range" id="tanpura-vol" min="0" max="100" value="65" class="w-full" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="text-xs text-plum-900 bg-blush-200 border border-blush-400 rounded-2xl p-3.5 font-semibold">
+            🌸 <strong>Tip for Adhya:</strong> Keep the Tanpura glowing softly during Swar Sadhana to lock onto Sa and Pa effortlessly!
+          </div>
+        </div>
+
+        <!-- Tabla / Taal Metronome Card -->
+        <div class="bg-lavender-100 rounded-[24px] shadow-pastel border-2 border-lavender-400 p-5 sm:p-6 flex flex-col gap-5">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="text-xl font-bold text-plum-950">🪘 Tabla & Taal Studio</h2>
+              <p class="text-xs text-plum-800 font-semibold">Synthesized Bayan & Dayan bols with Taali/Khali grid</p>
+            </div>
+            <button id="tabla-toggle-btn" class="px-5 py-2.5 rounded-2xl bg-blush-600 hover:bg-blush-700 text-white font-bold text-sm shadow transition flex items-center gap-2">
+              <span id="tabla-play-icon">▶</span> <span id="tabla-play-label">Start Tabla</span>
+            </button>
+          </div>
+
+          <!-- Taal Selector -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+            <button data-taal="teentaal" class="taal-btn py-2 px-2 rounded-2xl text-xs font-bold bg-gradient-to-r from-blush-600 to-lavender-700 text-white shadow-sm transition">Teentaal (16)</button>
+            <button data-taal="keherwa" class="taal-btn py-2 px-2 rounded-2xl text-xs font-bold bg-lavender-200 text-plum-950 border border-lavender-400 hover:bg-blush-200 transition">Keherwa (8)</button>
+            <button data-taal="dadra" class="taal-btn py-2 px-2 rounded-2xl text-xs font-bold bg-lavender-200 text-plum-950 border border-lavender-400 hover:bg-blush-200 transition">Dadra (6)</button>
+            <button data-taal="ektaal" class="taal-btn py-2 px-2 rounded-2xl text-xs font-bold bg-lavender-200 text-plum-950 border border-lavender-400 hover:bg-blush-200 transition">Ektaal (12)</button>
+          </div>
+
+          <!-- Visual Pink & Lavender Matra Grid -->
+          <div class="bg-lavender-200 rounded-2xl p-3.5 border border-lavender-400">
+            <div class="flex items-center justify-between text-xs mb-2.5">
+              <span id="taal-name-display" class="font-bold text-plum-950">Teentaal — 16 Matras</span>
+              <span class="text-[11px] text-plum-800 font-bold"><strong>X</strong>=Sam • <strong>2,3</strong>=Taali • <strong>0</strong>=Khali</span>
+            </div>
+            <div id="matra-grid" class="grid grid-cols-4 gap-2">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+
+          <!-- Tabla BPM & Volume -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <div class="flex justify-between text-xs font-bold text-plum-800 mb-1">
+                <span>Tabla Tempo (BPM)</span>
+                <span id="tabla-bpm-val" class="font-mono text-blush-700">100 BPM</span>
+              </div>
+              <input type="range" id="tabla-bpm" min="40" max="220" value="100" class="w-full" />
+            </div>
+            <div>
+              <div class="flex justify-between text-xs font-bold text-plum-800 mb-1">
+                <span>Volume</span>
+                <span id="tabla-vol-val" class="font-mono text-blush-700">75%</span>
+              </div>
+              <input type="range" id="tabla-vol" min="0" max="100" value="75" class="w-full" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: VIRTUAL HARMONIUM ==================== -->
+    <section id="tab-harmonium" class="tab-panel hidden">
+      <div class="bg-lavender-100 rounded-[24px] shadow-pastel border-2 border-lavender-400 p-5 sm:p-6 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-xl font-bold text-plum-950">🎹 Lavender Pearl Harmonium</h2>
+            <p class="text-xs text-plum-800 font-semibold">
+              Swara labels automatically map to Adhya's Sa (<strong id="harmonium-sa-label" class="text-blush-700">C4</strong>). Tap keys or use keyboard <code class="bg-lavender-200 border border-lavender-400 px-1.5 py-0.5 rounded text-plum-950">A S D F G H J K</code>.
+            </p>
+          </div>
+          <div class="flex items-center gap-3">
+            <label class="flex items-center gap-1.5 text-xs font-bold text-plum-950 cursor-pointer">
+              <input type="checkbox" id="harmonium-sustain" class="accent-blush-600 w-4 h-4 rounded" />
+              <span>Drone Sustain</span>
+            </label>
+            <button id="harmonium-stop-all" class="px-3.5 py-1.5 rounded-full bg-blush-600 hover:bg-blush-700 text-xs font-bold text-white transition">
+              Silence All
+            </button>
+          </div>
+        </div>
+
+        <!-- Keyboard Container -->
+        <div class="harmonium-container overflow-x-auto pb-2">
+          <div id="harmonium-keys" class="relative flex h-52 sm:h-60 min-w-[740px] bg-gradient-to-b from-plum-950 to-plum-900 p-3 rounded-[22px] shadow-inner border-4 border-lavender-400">
+            <!-- Keys generated dynamically from Mandra Pa (-5) to Taar Pa (+19) -->
+          </div>
+        </div>
+
+        <!-- Legend -->
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-plum-800 bg-lavender-200 px-4 py-2.5 rounded-2xl border border-lavender-400 font-semibold">
+          <div class="flex items-center gap-4">
+            <span><strong class="text-plum-950">.S</strong> = Mandra (Lower)</span>
+            <span><strong class="text-plum-950">S</strong> = Madhya (Middle)</span>
+            <span><strong class="text-plum-950">S'</strong> = Taar (Upper)</span>
+          </div>
+          <div>
+            Active Note: <strong id="harmonium-active-note" class="text-blush-700 font-mono">--</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: ADHYA'S PROGRESS & RIYAZ LOG ==================== -->
+    <section id="tab-progress" class="tab-panel hidden space-y-5">
+      <!-- Top Stats Row -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-lavender-100 rounded-[22px] p-4 shadow-pastel border-2 border-lavender-400">
+          <div class="text-xs font-bold text-plum-800 uppercase">Total Riyaz Time</div>
+          <div id="stat-total-time" class="text-2xl font-bold text-plum-950 mt-1">0 min</div>
+        </div>
+        <div class="bg-lavender-100 rounded-[22px] p-4 shadow-pastel border-2 border-blush-400">
+          <div class="text-xs font-bold text-plum-800 uppercase">Daily Streak</div>
+          <div id="stat-streak" class="text-2xl font-bold text-blush-700 mt-1">1 Day ⭐</div>
+        </div>
+        <div class="bg-lavender-100 rounded-[22px] p-4 shadow-pastel border-2 border-lavender-400">
+          <div class="text-xs font-bold text-plum-800 uppercase">Exercises Practiced</div>
+          <div id="stat-completed" class="text-2xl font-bold text-emerald-700 mt-1">0</div>
+        </div>
+        <div class="bg-lavender-100 rounded-[22px] p-4 shadow-pastel border-2 border-blush-400">
+          <div class="text-xs font-bold text-plum-800 uppercase">Avg Best Accuracy</div>
+          <div id="stat-avg-acc" class="text-2xl font-bold text-plum-950 mt-1">--%</div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- Customizable Daily Riyaz Plan Checklist -->
+        <div class="lg:col-span-5 bg-lavender-100 rounded-[24px] shadow-pastel border-2 border-lavender-400 p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <h2 class="text-lg font-bold text-plum-950">🌸 Adhya's Daily Riyaz Plan</h2>
+            <button id="reset-daily-plan" class="text-xs font-bold text-blush-700 hover:text-blush-600 underline">Reset Today</button>
+          </div>
+
+          <!-- Add New Task Form -->
+          <form id="add-task-form" class="flex gap-2">
+            <input
+              id="new-task-input"
+              type="text"
+              placeholder="Add a cute Riyaz goal..."
+              class="flex-1 px-3.5 py-2 rounded-2xl bg-lavender-200 border border-lavender-400 text-xs sm:text-sm text-plum-950 placeholder:text-plum-800/70 focus:outline-none focus:border-blush-600"
+            />
+            <button type="submit" class="px-4 py-2 rounded-2xl bg-gradient-to-r from-blush-600 to-lavender-700 text-white text-xs font-bold shadow-sm hover:opacity-95 transition">
+              + Add
+            </button>
+          </form>
+
+          <div id="daily-plan-list" class="space-y-2.5 max-h-[280px] overflow-y-auto pr-1">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Best Accuracy Scores per Alankar/Raga -->
+        <div class="lg:col-span-7 bg-lavender-100 rounded-[24px] shadow-pastel border-2 border-lavender-400 p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <h2 class="text-lg font-bold text-plum-950">⭐ Best Pitch Accuracy Scores</h2>
+            <span class="text-xs font-bold text-plum-800">Saved automatically</span>
+          </div>
+          <div id="scores-table" class="divide-y divide-lavender-400/50 max-h-[340px] overflow-y-auto pr-1">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Subtle Lavender Footer -->
+  <footer class="mt-auto py-4 text-center text-xs text-plum-900 font-bold border-t border-lavender-400 bg-lavender-200/80">
+    Adhya's Riyaz ✨ Made with 💖 for Hindustani Classical Music Practice
+  </footer>
+
+  <script>
+    /* =========================================================================
+       ADHYA'S RIYAZ — HINDUSTANI CLASSICAL MUSIC STUDIO (LAVENDER & PINK THEME)
+       100% Web Audio API synthesis • Zero external audio dependencies
+       ========================================================================= */
+
+    // ---------- 1. MUSICAL CONSTANTS & DATA ----------
+    const NOTE_NAMES = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
+    const SWARA_SHORT = ['S', 'r', 'R', 'g', 'G', 'm', 'M', 'P', 'd', 'D', 'n', 'N'];
+    const SWARA_FULL = [
+      'Shadja (Sa)',
+      'Komal Re',
+      'Shuddha Re',
+      'Komal Ga',
+      'Shuddha Ga',
+      'Shuddha Ma',
+      'Teevra Ma',
+      'Pancham (Pa)',
+      'Komal Dha',
+      'Shuddha Dha',
+      'Komal Ni',
+      'Shuddha Ni'
+    ];
+
+    const EXERCISES = [
+      // --- SWAR SADHANA ---
+      {
+        id: 'long-sa',
+        category: 'sadhana',
+        title: 'Long Sa Hold',
+        desc: 'Steady vocal foundation holding Madhya Sa with calm, even breath.',
+        validSwaras: [0],
+        notes: [
+          { semi: 0, beats: 4 }, { semi: 0, beats: 4 }, { semi: 0, beats: 4 }
+        ]
+      },
+      {
+        id: 'sa-pa-sa',
+        category: 'sadhana',
+        title: 'Sa - Pa - Sa\' Anchor',
+        desc: 'Lock onto the three pillar swaras: Madhya Sa, Pancham, and Taar Sa.',
+        validSwaras: [0, 7, 12],
+        notes: [
+          { semi: 0, beats: 3 }, { semi: 7, beats: 3 }, { semi: 12, beats: 3 },
+          { semi: 7, beats: 3 }, { semi: 0, beats: 3 }
+        ]
+      },
+      {
+        id: 'aaroh-avroh',
+        category: 'sadhana',
+        title: 'Aaroh - Avroh (Bilawal)',
+        desc: 'All Shuddha (natural) swaras ascending and descending in slow, sweet laya.',
+        validSwaras: [0, 2, 4, 5, 7, 9, 11, 12],
+        notes: [0, 2, 4, 5, 7, 9, 11, 12, 12, 11, 9, 7, 5, 4, 2, 0].map(s => ({ semi: s, beats: 2 }))
+      },
+
+      // --- ALANKARS 1–5 ---
+      {
+        id: 'alankar-1',
+        category: 'alankar',
+        title: 'Alankar 1 — Simple Saptak',
+        desc: 'S R G m P D N S\' | S\' N D P m G R S',
+        validSwaras: [0, 2, 4, 5, 7, 9, 11, 12],
+        notes: [0, 2, 4, 5, 7, 9, 11, 12, 12, 11, 9, 7, 5, 4, 2, 0].map(s => ({ semi: s, beats: 1 }))
+      },
+      {
+        id: 'alankar-2',
+        category: 'alankar',
+        title: 'Alankar 2 — Double Swaras',
+        desc: 'S S R R G G m m P P D D N N S\' S\' (and Avroh)',
+        validSwaras: [0, 2, 4, 5, 7, 9, 11, 12],
+        notes: [
+          0,0, 2,2, 4,4, 5,5, 7,7, 9,9, 11,11, 12,12,
+          12,12, 11,11, 9,9, 7,7, 5,5, 4,4, 2,2, 0,0
+        ].map(s => ({ semi: s, beats: 1 }))
+      },
+      {
+        id: 'alankar-3',
+        category: 'alankar',
+        title: 'Alankar 3 — Triplets (Teen-Teen)',
+        desc: 'S R G, R G m, G m P, m P D, P D N, D N S\' (and Avroh)',
+        validSwaras: [0, 2, 4, 5, 7, 9, 11, 12],
+        notes: [
+          0,2,4, 2,4,5, 4,5,7, 5,7,9, 7,9,11, 9,11,12,
+          12,11,9, 11,9,7, 9,7,5, 7,5,4, 5,4,2, 4,2,0
+        ].map(s => ({ semi: s, beats: 1 }))
+      },
+      {
+        id: 'alankar-4',
+        category: 'alankar',
+        title: 'Alankar 4 — Quads (Chaar-Chaar)',
+        desc: 'S R G m, R G m P, G m P D, m P D N, P D N S\' (and Avroh)',
+        validSwaras: [0, 2, 4, 5, 7, 9, 11, 12],
+        notes: [
+          0,2,4,5, 2,4,5,7, 4,5,7,9, 5,7,9,11, 7,9,11,12,
+          12,11,9,7, 11,9,7,5, 9,7,5,4, 7,5,4,2, 5,4,2,0
+        ].map(s => ({ semi: s, beats: 1 }))
+      },
+      {
+        id: 'alankar-5',
+        category: 'alankar',
+        title: 'Alankar 5 — Skip / Merukhand',
+        desc: 'S G, R m, G P, m D, P N, D S\' (and Avroh)',
+        validSwaras: [0, 2, 4, 5, 7, 9, 11, 12],
+        notes: [
+          0,4, 2,5, 4,7, 5,9, 7,11, 9,12,
+          12,9, 11,7, 9,5, 7,4, 5,2, 4,0
+        ].map(s => ({ semi: s, beats: 1 }))
+      },
+
+      // --- 5 RAGAS ---
+      {
+        id: 'raga-yaman',
+        category: 'raga',
+        title: 'Raga Yaman',
+        desc: 'Serene evening raga of Kalyan Thaat featuring Teevra Madhyam (M).',
+        thaat: 'Kalyan',
+        time: '1st Prahar of Night (Evening)',
+        vadi: 'Ga / Ni',
+        pakad: 'N R G M P, M G R S',
+        validSwaras: [0, 2, 4, 6, 7, 9, 11, 12],
+        notes: [
+          0, 2, 4, 6, 7, 9, 11, 12,
+          12, 11, 9, 7, 6, 4, 2, 0,
+          2, 4, 6, 7, 6, 4, 2, 0
+        ].map(s => ({ semi: s, beats: 1.5 }))
+      },
+      {
+        id: 'raga-bhupali',
+        category: 'raga',
+        title: 'Raga Bhupali',
+        desc: 'Pentatonic (Audav-Audav) raga omitting Ma and Ni, peaceful and devotional.',
+        thaat: 'Kalyan',
+        time: '1st Prahar of Night',
+        vadi: 'Ga / Dha',
+        pakad: 'G R S, D S R G, P G R S',
+        validSwaras: [0, 2, 4, 7, 9, 12],
+        notes: [
+          0, 2, 4, 7, 9, 12,
+          12, 9, 7, 4, 2, 0,
+          4, 2, 0, 2, 4, 7, 4, 2, 0
+        ].map(s => ({ semi: s, beats: 1.5 }))
+      },
+      {
+        id: 'raga-bhairav',
+        category: 'raga',
+        title: 'Raga Bhairav',
+        desc: 'Majestic morning raga with Komal Re (r) and Komal Dha (d).',
+        thaat: 'Bhairav',
+        time: 'Early Morning (Sandhiprakash)',
+        vadi: 'Dha (d) / Re (r)',
+        pakad: 'S G m P d P, G m r S',
+        validSwaras: [0, 1, 4, 5, 7, 8, 11, 12],
+        notes: [
+          0, 1, 4, 5, 7, 8, 11, 12,
+          12, 11, 8, 7, 5, 4, 1, 0,
+          0, 4, 5, 7, 8, 7, 4, 5, 1, 0
+        ].map(s => ({ semi: s, beats: 1.5 }))
+      },
+      {
+        id: 'raga-khamaj',
+        category: 'raga',
+        title: 'Raga Khamaj',
+        desc: 'Graceful romantic raga using Shuddha Ni in Aaroh and Komal Ni (n) in Avroh.',
+        thaat: 'Khamaj',
+        time: '2nd Prahar of Night',
+        vadi: 'Ga / Ni',
+        pakad: 'G m P D n D P, m G R S',
+        validSwaras: [0, 2, 4, 5, 7, 9, 10, 11, 12],
+        notes: [
+          0, 4, 5, 7, 9, 11, 12,
+          12, 10, 9, 7, 5, 4, 2, 0,
+          4, 5, 7, 9, 10, 9, 7, 5, 4, 2, 0
+        ].map(s => ({ semi: s, beats: 1.5 }))
+      },
+      {
+        id: 'raga-kafi',
+        category: 'raga',
+        title: 'Raga Kafi',
+        desc: 'Expressive raga of Kafi Thaat using Komal Ga (g) and Komal Ni (n).',
+        thaat: 'Kafi',
+        time: 'Late Night / Spring',
+        vadi: 'Pa / Sa',
+        pakad: 'S R g m P, m g R S',
+        validSwaras: [0, 2, 3, 5, 7, 9, 10, 12],
+        notes: [
+          0, 2, 3, 5, 7, 9, 10, 12,
+          12, 10, 9, 7, 5, 3, 2, 0,
+          0, 2, 3, 5, 7, 5, 3, 2, 0
+        ].map(s => ({ semi: s, beats: 1.5 }))
+      }
+    ];
+
+    const TAALS = {
+      teentaal: {
+        name: 'Teentaal — 16 Matras',
+        cols: 4,
+        matras: [
+          { bol: 'Dha', mark: 'X', type: 'dha' }, { bol: 'Dhin', mark: '', type: 'dhin' }, { bol: 'Dhin', mark: '', type: 'dhin' }, { bol: 'Dha', mark: '', type: 'dha' },
+          { bol: 'Dha', mark: '2', type: 'dha' }, { bol: 'Dhin', mark: '', type: 'dhin' }, { bol: 'Dhin', mark: '', type: 'dhin' }, { bol: 'Dha', mark: '', type: 'dha' },
+          { bol: 'Dha', mark: '0', type: 'na' },  { bol: 'Tin', mark: '', type: 'tin' },   { bol: 'Tin', mark: '', type: 'tin' },   { bol: 'Ta', mark: '', type: 'na' },
+          { bol: 'Ta', mark: '3', type: 'na' },   { bol: 'Dhin', mark: '', type: 'dhin' }, { bol: 'Dhin', mark: '', type: 'dhin' }, { bol: 'Dha', mark: '', type: 'dha' }
+        ]
+      },
+      keherwa: {
+        name: 'Keherwa — 8 Matras',
+        cols: 4,
+        matras: [
+          { bol: 'Dha', mark: 'X', type: 'dha' }, { bol: 'Ge', mark: '', type: 'ge' },   { bol: 'Na', mark: '', type: 'na' },  { bol: 'Ti', mark: '', type: 'tin' },
+          { bol: 'Na', mark: '0', type: 'na' },   { bol: 'Ka', mark: '', type: 'na' },   { bol: 'Dhi', mark: '', type: 'dhin' }, { bol: 'Na', mark: '', type: 'na' }
+        ]
+      },
+      dadra: {
+        name: 'Dadra — 6 Matras',
+        cols: 3,
+        matras: [
+          { bol: 'Dha', mark: 'X', type: 'dha' }, { bol: 'Dhi', mark: '', type: 'dhin' }, { bol: 'Na', mark: '', type: 'na' },
+          { bol: 'Dha', mark: '0', type: 'na' },  { bol: 'Tu', mark: '', type: 'tin' },   { bol: 'Na', mark: '', type: 'na' }
+        ]
+      },
+      ektaal: {
+        name: 'Ektaal — 12 Matras',
+        cols: 4,
+        matras: [
+          { bol: 'Dhin', mark: 'X', type: 'dhin' }, { bol: 'Dhin', mark: '', type: 'dhin' }, { bol: 'Dha', mark: '0', type: 'na' },   { bol: 'Ge', mark: '', type: 'ge' },
+          { bol: 'Ti', mark: '2', type: 'tin' },    { bol: 'Ra', mark: '', type: 'na' },     { bol: 'Ki', mark: '0', type: 'na' },    { bol: 'Ta', mark: '', type: 'na' },
+          { bol: 'Tu', mark: '3', type: 'tin' },    { bol: 'Na', mark: '', type: 'na' },     { bol: 'Kat', mark: '4', type: 'na' },   { bol: 'Ta', mark: '', type: 'na' }
+        ]
+      }
+    };
+
+    const DAILY_PLAN_DEFAULT = [
+      { id: 'plan-1', text: '5 min Swar Sadhana (Long Sa with Tanpura) 🌸', done: false },
+      { id: 'plan-2', text: 'Practice 2 Alankars in Madhya Laya 🎶', done: false },
+      { id: 'plan-3', text: 'Sing 1 Raga Aaroh, Avroh & Pakad ✨', done: false },
+      { id: 'plan-4', text: 'Score 90%+ Star Singer badge! ⭐', done: false }
+    ];
+
+    // ---------- 2. GLOBAL APP STATE ----------
+    const state = {
+      saSemitone: 0, // C
+      octave: 4,     // C4 default (kids-friendly)
+      saLabel: 'C4',
+      currentCategory: 'sadhana',
+      selectedExerciseId: 'long-sa',
+      studioBpm: 80,
+      isListening: false,
+      isPracticing: false,
+      playbackStartTime: 0,
+      exerciseTimeline: [],
+      exerciseTotalDuration: 0,
+      activeNoteIdx: -1,
+
+      micActive: false,
+      virtualVoiceEnabled: false,
+      virtualSemitone: 0,
+      currentDetectedHz: null,
+      currentDetectedSemi: null,
+      pitchHistory: [],
+      accuracySamples: 0,
+      accuracyHits: 0,
+
+      tanpuraRunning: false,
+      tanpuraTuning: 'Pa',
+      tanpuraSpeed: 0.90,
+      tanpuraVol: 0.65,
+      tanpuraStep: 0,
+      tanpuraTimer: null,
+
+      tablaRunning: false,
+      tablaTaal: 'teentaal',
+      tablaBpm: 100,
+      tablaVol: 0.75,
+      tablaStep: 0,
+      tablaTimer: null,
+
+      harmoniumSustain: false,
+      activeHarmoniumNodes: new Map(),
+
+      sessionSecondsToday: 0,
+      progress: {
+        totalSeconds: 0,
+        streak: 1,
+        lastDate: new Date().toDateString(),
+        bestScores: {},
+        dailyPlan: JSON.parse(JSON.stringify(DAILY_PLAN_DEFAULT))
+      }
+    };
+
+    // ---------- 3. WEB AUDIO API ENGINE ----------
+    let audioCtx = null;
+    let micStream = null;
+    let micAnalyser = null;
+    let micBuffer = null;
+
+    function ensureAudioContext() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AudioContextClass();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      return audioCtx;
+    }
+
+    function parseScaleValue(val) {
+      // e.g. "C#4" -> note="C#", oct=4
+      const oct = parseInt(val.slice(-1), 10);
+      const note = val.slice(0, -1);
+      return { semitone: NOTE_NAMES.indexOf(note), octave: oct, label: val };
+    }
+
+    function getSaHz() {
+      const midi = (state.octave + 1) * 12 + state.saSemitone;
+      return 440 * Math.pow(2, (midi - 69) / 12);
+    }
+
+    function semitoneToHz(semiOffset) {
+      return getSaHz() * Math.pow(2, semiOffset / 12);
+    }
+
+    function hzToSemitoneOffset(hz) {
+      return 12 * Math.log2(hz / getSaHz());
+    }
+
+    function formatSwaraLabel(semiOffset) {
+      const mod = ((Math.round(semiOffset) % 12) + 12) % 12;
+      const base = SWARA_SHORT[mod];
+      if (semiOffset < 0) return '.' + base;
+      if (semiOffset >= 12) return base + "'";
+      return base;
+    }
+
+    function createReedVoice(freq, volume = 0.22) {
+      const ctx = ensureAudioContext();
+      const now = ctx.currentTime;
+
+      const masterGain = ctx.createGain();
+      masterGain.gain.setValueAtTime(0.0001, now);
+      masterGain.gain.exponentialRampToValueAtTime(volume, now + 0.035);
+
+      const filter = ctx.createBiquadFilter();
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(1600, now);
+      filter.Q.setValueAtTime(1.2, now);
+
+      const osc1 = ctx.createOscillator();
+      osc1.type = 'sawtooth';
+      osc1.frequency.setValueAtTime(freq, now);
+
+      const osc2 = ctx.createOscillator();
+      osc2.type = 'triangle';
+      osc2.frequency.setValueAtTime(freq * 1.003, now);
+
+      const osc3 = ctx.createOscillator();
+      osc3.type = 'sine';
+      osc3.frequency.setValueAtTime(freq * 2, now);
+
+      const g3 = ctx.createGain();
+      g3.gain.value = 0.25;
+
+      osc1.connect(filter);
+      osc2.connect(filter);
+      osc3.connect(g3);
+      g3.connect(filter);
+      filter.connect(masterGain);
+      masterGain.connect(ctx.destination);
+
+      osc1.start(now);
+      osc2.start(now);
+      osc3.start(now);
+
+      return {
+        stop: () => {
+          try {
+            const t = ctx.currentTime;
+            masterGain.gain.cancelScheduledValues(t);
+            masterGain.gain.setValueAtTime(Math.max(masterGain.gain.value, 0.0001), t);
+            masterGain.gain.exponentialRampToValueAtTime(0.0001, t + 0.08);
+            osc1.stop(t + 0.09);
+            osc2.stop(t + 0.09);
+            osc3.stop(t + 0.09);
+          } catch (e) {}
+        }
+      };
+    }
+
+    function playExerciseTone(semiOffset, durationSec) {
+      const freq = semitoneToHz(semiOffset);
+      const voice = createReedVoice(freq, 0.2);
+      setTimeout(() => voice.stop(), Math.max(80, durationSec * 1000 - 40));
+    }
+
+    // --- ELECTRONIC TANPURA SYNTH ---
+    function pluckTanpuraString(semiOffset) {
+      const ctx = ensureAudioContext();
+      const now = ctx.currentTime;
+      const freq = semitoneToHz(semiOffset);
+      const vol = state.tanpuraVol * 0.22;
+      if (vol <= 0.001) return;
+
+      const osc1 = ctx.createOscillator();
+      osc1.type = 'sawtooth';
+      osc1.frequency.setValueAtTime(freq, now);
+
+      const osc2 = ctx.createOscillator();
+      osc2.type = 'triangle';
+      osc2.frequency.setValueAtTime(freq * 0.9985, now);
+
+      const filter = ctx.createBiquadFilter();
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(freq * 6, now);
+      filter.frequency.exponentialRampToValueAtTime(freq * 1.8, now + 2.8);
+      filter.Q.setValueAtTime(2.5, now);
+
+      const gain = ctx.createGain();
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.linearRampToValueAtTime(vol, now + 0.06);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 3.4);
+
+      osc1.connect(filter);
+      osc2.connect(filter);
+      filter.connect(gain);
+      gain.connect(ctx.destination);
+
+      osc1.start(now);
+      osc2.start(now);
+      osc1.stop(now + 3.5);
+      osc2.stop(now + 3.5);
+    }
+
+    function startTanpura() {
+      ensureAudioContext();
+      if (state.tanpuraRunning) return;
+      state.tanpuraRunning = true;
+      state.tanpuraStep = 0;
+      updateTanpuraUI();
+
+      const tick = () => {
+        if (!state.tanpuraRunning) return;
+        const firstStrSemi = state.tanpuraTuning === 'Pa' ? -5 : state.tanpuraTuning === 'Ma' ? -7 : -1;
+        const pattern = [firstStrSemi, 0, 0, -12];
+        const step = state.tanpuraStep % 4;
+        pluckTanpuraString(pattern[step]);
+        highlightTanpuraString(step);
+        state.tanpuraStep++;
+        const delayMs = (step === 3 ? 1.35 : 1.0) * state.tanpuraSpeed * 1000;
+        state.tanpuraTimer = setTimeout(tick, delayMs);
+      };
+      tick();
+    }
+
+    function stopTanpura() {
+      state.tanpuraRunning = false;
+      if (state.tanpuraTimer) clearTimeout(state.tanpuraTimer);
+      highlightTanpuraString(-1);
+      updateTanpuraUI();
+    }
+
+    // --- TABLA SYNTHESIZER ---
+    function playTablaBol(type) {
+      const ctx = ensureAudioContext();
+      const now = ctx.currentTime;
+      const vol = state.tablaVol * 0.45;
+      if (vol <= 0.001) return;
+
+      if (type === 'dha' || type === 'dhin' || type === 'ge') {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(145, now);
+        osc.frequency.exponentialRampToValueAtTime(72, now + 0.16);
+
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(vol * 0.9, now + 0.01);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.3);
+      }
+
+      if (type === 'dha' || type === 'na' || type === 'dhin' || type === 'tin') {
+        const isResonant = (type === 'dhin' || type === 'tin');
+        const baseFreq = getSaHz();
+        const osc = ctx.createOscillator();
+        const oscHarm = ctx.createOscillator();
+        const gain = ctx.createGain();
+
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(baseFreq, now);
+        oscHarm.type = 'sine';
+        oscHarm.frequency.setValueAtTime(baseFreq * 2.01, now);
+
+        const decay = isResonant ? 0.24 : 0.11;
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(vol * (isResonant ? 0.55 : 0.45), now + 0.005);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + decay);
+
+        osc.connect(gain);
+        oscHarm.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        oscHarm.start(now);
+        osc.stop(now + decay + 0.02);
+        oscHarm.stop(now + decay + 0.02);
+      }
+    }
+
+    function startTabla() {
+      ensureAudioContext();
+      if (state.tablaRunning) return;
+      state.tablaRunning = true;
+      state.tablaStep = 0;
+      updateTablaUI();
+
+      const tick = () => {
+        if (!state.tablaRunning) return;
+        const taal = TAALS[state.tablaTaal];
+        const idx = state.tablaStep % taal.matras.length;
+        playTablaBol(taal.matras[idx].type);
+        highlightMatra(idx);
+        state.tablaStep++;
+        const intervalMs = (60 / state.tablaBpm) * 1000;
+        state.tablaTimer = setTimeout(tick, intervalMs);
+      };
+      tick();
+    }
+
+    function stopTabla() {
+      state.tablaRunning = false;
+      if (state.tablaTimer) clearTimeout(state.tablaTimer);
+      highlightMatra(-1);
+      updateTablaUI();
+    }
+
+    // --- MICROPHONE PITCH DETECTION ---
+    async function startMicrophone() {
+      try {
+        const ctx = ensureAudioContext();
+        micStream = await navigator.mediaDevices.getUserMedia({
+          audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: false }
+        });
+        const source = ctx.createMediaStreamSource(micStream);
+        micAnalyser = ctx.createAnalyser();
+        micAnalyser.fftSize = 2048;
+        source.connect(micAnalyser);
+        micBuffer = new Float32Array(micAnalyser.fftSize);
+        state.micActive = true;
+        document.getElementById('mic-status-pill').textContent = 'Mic Live ✨';
+        document.getElementById('mic-status-pill').className = 'px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-700';
+        document.getElementById('mic-fallback-msg').classList.add('hidden');
+        return true;
+      } catch (err) {
+        state.micActive = false;
+        document.getElementById('mic-status-pill').textContent = 'Mic Off';
+        document.getElementById('mic-status-pill').className = 'px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-blush-100 text-blush-600';
+        document.getElementById('mic-fallback-msg').classList.remove('hidden');
+        const vToggle = document.getElementById('virtual-voice-toggle');
+        vToggle.checked = true;
+        state.virtualVoiceEnabled = true;
+        document.getElementById('virtual-voice-controls').classList.remove('hidden');
+        showToast('Virtual Voice Slider enabled so Adhya can test the pitch graph! 🎶', 'pink');
+        return false;
+      }
+    }
+
+    function stopMicrophone() {
+      if (micStream) {
+        micStream.getTracks().forEach(t => t.stop());
+        micStream = null;
+      }
+      micAnalyser = null;
+      state.micActive = false;
+      document.getElementById('mic-status-pill').textContent = 'Mic Off';
+      document.getElementById('mic-status-pill').className = 'px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-lavender-100 text-plum-600';
+    }
+
+    function autoCorrelate(buf, sampleRate) {
+      let size = buf.length;
+      let rms = 0;
+      for (let i = 0; i < size; i++) rms += buf[i] * buf[i];
+      rms = Math.sqrt(rms / size);
+      if (rms < 0.015) return -1;
+
+      let r1 = 0, r2 = size - 1, thres = 0.2;
+      for (let i = 0; i < size / 2; i++) {
+        if (Math.abs(buf[i]) < thres) { r1 = i; break; }
+      }
+      for (let i = 1; i < size / 2; i++) {
+        if (Math.abs(buf[size - i]) < thres) { r2 = size - i; break; }
+      }
+      buf = buf.slice(r1, r2);
+      size = buf.length;
+
+      const c = new Array(size).fill(0);
+      for (let i = 0; i < size; i++) {
+        for (let j = 0; j < size - i; j++) {
+          c[i] += buf[j] * buf[j + i];
+        }
+      }
+
+      let d = 0;
+      while (c[d] > c[d + 1]) d++;
+      let maxval = -1, maxpos = -1;
+      for (let i = d; i < size; i++) {
+        if (c[i] > maxval) {
+          maxval = c[i];
+          maxpos = i;
+        }
+      }
+      if (maxpos <= 0) return -1;
+
+      let T0 = maxpos;
+      if (T0 > 0 && T0 < size - 1) {
+        const x1 = c[T0 - 1], x2 = c[T0], x3 = c[T0 + 1];
+        const a = (x1 + x3 - 2 * x2) / 2;
+        const b = (x3 - x1) / 2;
+        if (a) T0 = T0 - b / (2 * a);
+      }
+      const freq = sampleRate / T0;
+      if (freq < 65 || freq > 1200) return -1;
+      return freq;
+    }
+
+    // ---------- 4. EXERCISE PLAYBACK & TIMELINE ----------
+    function getSelectedExercise() {
+      return EXERCISES.find(e => e.id === state.selectedExerciseId) || EXERCISES[0];
+    }
+
+    function buildExerciseTimeline() {
+      const ex = getSelectedExercise();
+      const beatSec = 60 / state.studioBpm;
+      let t = 1.2;
+      const timeline = ex.notes.map((n, idx) => {
+        const dur = n.beats * beatSec;
+        const item = { idx, semi: n.semi, start: t, end: t + dur, played: false };
+        t += dur;
+        return item;
+      });
+      state.exerciseTimeline = timeline;
+      state.exerciseTotalDuration = t + 0.5;
+    }
+
+    function startSession(mode) {
+      ensureAudioContext();
+      stopSession(false);
+
+      buildExerciseTimeline();
+      state.playbackStartTime = performance.now() / 1000;
+      state.accuracySamples = 0;
+      state.accuracyHits = 0;
+      state.pitchHistory = [];
+
+      if (mode === 'listen') {
+        state.isListening = true;
+        document.getElementById('hud-status-badge').textContent = 'Listening 🎵';
+        document.getElementById('hud-status-badge').className = 'text-[10px] px-2 py-0.5 rounded-full bg-blush-100 text-blush-600 font-bold';
+      } else if (mode === 'practice') {
+        state.isPracticing = true;
+        document.getElementById('hud-status-badge').textContent = 'Sing, Adhya! ✨';
+        document.getElementById('hud-status-badge').className = 'text-[10px] px-2 py-0.5 rounded-full bg-lavender-100 text-lavender-600 font-bold';
+        if (!state.virtualVoiceEnabled) {
+          startMicrophone();
+        }
+      }
+
+      if (document.getElementById('chk-auto-tanpura').checked && !state.tanpuraRunning) {
+        startTanpura();
+      }
+    }
+
+    function stopSession(saveScore = true) {
+      if (saveScore && state.isPracticing && state.accuracySamples > 15) {
+        const pct = Math.round((state.accuracyHits / state.accuracySamples) * 100);
+        recordExerciseScore(state.selectedExerciseId, pct);
+      }
+      state.isListening = false;
+      state.isPracticing = false;
+      state.activeNoteIdx = -1;
+      stopMicrophone();
+      highlightNotationNote(-1);
+      document.getElementById('hud-status-badge').textContent = 'Ready 🌸';
+      document.getElementById('hud-status-badge').className = 'text-[10px] px-2 py-0.5 rounded-full bg-lavender-100 text-lavender-600 font-bold';
+    }
+
+    // ---------- 5. LIGHT LAVENDER-PINK-WHITE PITCH CANVAS RENDERER ----------
+    const canvas = document.getElementById('pitch-canvas');
+    const ctx2d = canvas.getContext('2d');
+
+    function resizeCanvas() {
+      const wrapper = document.getElementById('canvas-wrapper');
+      if (!wrapper) return;
+      const dpr = window.devicePixelRatio || 1;
+      const rect = wrapper.getBoundingClientRect();
+      canvas.width = Math.max(300, rect.width * dpr);
+      canvas.height = Math.max(240, rect.height * dpr);
+      ctx2d.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function updatePitchAndCanvas() {
+      const nowSec = performance.now() / 1000;
+      const ex = getSelectedExercise();
+
+      let currentTargetSemi = null;
+      if (state.isListening || state.isPracticing) {
+        let elapsed = nowSec - state.playbackStartTime;
+        if (elapsed >= state.exerciseTotalDuration) {
+          if (document.getElementById('chk-loop').checked) {
+            if (state.isPracticing && state.accuracySamples > 15) {
+              recordExerciseScore(state.selectedExerciseId, Math.round((state.accuracyHits / state.accuracySamples) * 100));
+            }
+            buildExerciseTimeline();
+            state.playbackStartTime = nowSec;
+            elapsed = 0;
+          } else {
+            stopSession(true);
+          }
+        }
+
+        for (const item of state.exerciseTimeline) {
+          if (elapsed >= item.start && elapsed < item.end) {
+            currentTargetSemi = item.semi;
+            if (!item.played) {
+              item.played = true;
+              if (state.isListening) {
+                playExerciseTone(item.semi, item.end - item.start);
+              }
+              highlightNotationNote(item.idx);
+            }
+            break;
+          }
+        }
+      }
+
+      let detectedHz = null;
+      if (state.virtualVoiceEnabled) {
+        detectedHz = semitoneToHz(state.virtualSemitone);
+      } else if (state.micActive && micAnalyser) {
+        micAnalyser.getFloatTimeDomainData(micBuffer);
+        const hz = autoCorrelate(micBuffer, audioCtx.sampleRate);
+        if (hz > 0) detectedHz = hz;
+      }
+
+      if (detectedHz) {
+        const semiFloat = hzToSemitoneOffset(detectedHz);
+        const nearestSemi = Math.round(semiFloat);
+        const cents = Math.round((semiFloat - nearestSemi) * 100);
+
+        state.currentDetectedHz = detectedHz;
+        state.currentDetectedSemi = semiFloat;
+
+        let status = 'green';
+        if (currentTargetSemi !== null) {
+          const targetDiffCents = Math.abs((semiFloat - currentTargetSemi) * 100);
+          state.accuracySamples++;
+          if (targetDiffCents <= 25) {
+            status = 'green';
+            state.accuracyHits++;
+          } else if (targetDiffCents <= 55) {
+            status = 'amber';
+            state.accuracyHits += 0.5;
+          } else {
+            status = 'red';
+          }
+        } else {
+          const absCents = Math.abs(cents);
+          status = absCents <= 25 ? 'green' : absCents <= 45 ? 'amber' : 'red';
+        }
+
+        state.pitchHistory.push({ time: nowSec, semi: semiFloat, status });
+        updatePitchHUD(nearestSemi, detectedHz, cents);
+      } else {
+        state.currentDetectedHz = null;
+        state.currentDetectedSemi = null;
+      }
+
+      while (state.pitchHistory.length && nowSec - state.pitchHistory[0].time > 6) {
+        state.pitchHistory.shift();
+      }
+
+      // Draw Light Lavender & White Canvas
+      // Draw Rich Pastel-Lavender Canvas (#DFCEF8) with Alternating Soft Lilac Lanes
+      const w = canvas.width / (window.devicePixelRatio || 1);
+      const h = canvas.height / (window.devicePixelRatio || 1);
+      ctx2d.clearRect(0, 0, w, h);
+
+      ctx2d.fillStyle = '#DFCEF8';
+      ctx2d.fillRect(0, 0, w, h);
+
+      const leftMargin = 44;
+      const playheadX = leftMargin + (w - leftMargin) * 0.30;
+      const pxPerSec = 95;
+      const minSemi = -1;
+      const maxSemi = 13;
+      const semiToY = (s) => {
+        const norm = (s - minSemi) / (maxSemi - minSemi);
+        return h - 18 - norm * (h - 36);
+      };
+
+      // Alternating Soft Lilac Swara Lanes (#D4BFF4 and #E6D7FB) + Dark Plum Labels (#220B3C)
+      for (let s = 0; s <= 12; s++) {
+        const y = semiToY(s);
+        const isValid = ex.validSwaras.includes(s);
+        const isAnchor = (s === 0 || s === 7 || s === 12);
+
+        ctx2d.fillStyle = (s % 2 === 0) ? '#E6D7FB' : '#D4BFF4';
+        ctx2d.fillRect(leftMargin, y - 9, w - leftMargin, 18);
+
+        if (isValid && isAnchor) {
+          ctx2d.fillStyle = 'rgba(219, 39, 119, 0.14)';
+          ctx2d.fillRect(leftMargin, y - 9, w - leftMargin, 18);
+        }
+
+        ctx2d.strokeStyle = isAnchor ? 'rgba(190, 24, 93, 0.45)' : 'rgba(91, 33, 182, 0.25)';
+        ctx2d.lineWidth = isAnchor ? 1.4 : 1;
+        ctx2d.beginPath();
+        ctx2d.moveTo(leftMargin, y);
+        ctx2d.lineTo(w, y);
+        ctx2d.stroke();
+
+        // High-Contrast Dark Plum Swara Label (#220B3C)
+        ctx2d.fillStyle = isValid ? (isAnchor ? '#8F1254' : '#220B3C') : '#6B4E8A';
+        ctx2d.font = isAnchor ? 'bold 12px Quicksand, sans-serif' : '700 11px Quicksand, sans-serif';
+        ctx2d.textAlign = 'right';
+        ctx2d.textBaseline = 'middle';
+        ctx2d.fillText(formatSwaraLabel(s), leftMargin - 10, y);
+      }
+
+      // Vibrant Rose-Pink Target Note Guide Ribbons
+      if (state.isListening || state.isPracticing) {
+        const elapsed = nowSec - state.playbackStartTime;
+        for (const item of state.exerciseTimeline) {
+          const x1 = playheadX + (item.start - elapsed) * pxPerSec;
+          const x2 = playheadX + (item.end - elapsed) * pxPerSec;
+          if (x2 < leftMargin || x1 > w) continue;
+
+          const y = semiToY(item.semi);
+          const isCurrent = elapsed >= item.start && elapsed < item.end;
+          const barH = 18;
+
+          ctx2d.fillStyle = isCurrent ? 'rgba(194, 24, 91, 0.88)' : 'rgba(219, 39, 119, 0.35)';
+          ctx2d.strokeStyle = isCurrent ? '#4C1D95' : '#BE185D';
+          ctx2d.lineWidth = isCurrent ? 2 : 1.2;
+
+          const rx = Math.max(leftMargin, x1);
+          const rw = Math.max(4, Math.min(w, x2) - rx);
+          ctx2d.beginPath();
+          ctx2d.roundRect(rx, y - barH / 2, rw, barH, 8);
+          ctx2d.fill();
+          ctx2d.stroke();
+
+          if (rw > 20) {
+            ctx2d.fillStyle = isCurrent ? '#FFFFFF' : '#220B3C';
+            ctx2d.font = 'bold 10px Quicksand, sans-serif';
+            ctx2d.textAlign = 'center';
+            ctx2d.fillText(formatSwaraLabel(item.semi), rx + rw / 2, y + 0.5);
+          }
+        }
+      }
+
+      // Vertical "Now" Playhead Line
+      ctx2d.strokeStyle = 'rgba(76, 29, 149, 0.7)';
+      ctx2d.lineWidth = 2;
+      ctx2d.setLineDash([5, 4]);
+      ctx2d.beginPath();
+      ctx2d.moveTo(playheadX, 8);
+      ctx2d.lineTo(playheadX, h - 8);
+      ctx2d.stroke();
+      ctx2d.setLineDash([]);
+
+      // Real-Time Sung Pitch Trace (Deep Emerald #059669 when In-Tune, Hot Magenta #DB2777 when Close, Deep Plum when Off)
+      if (state.pitchHistory.length > 1) {
+        for (let i = 1; i < state.pitchHistory.length; i++) {
+          const p0 = state.pitchHistory[i - 1];
+          const p1 = state.pitchHistory[i];
+          if (p1.time - p0.time > 0.25) continue;
+
+          const x0 = playheadX - (nowSec - p0.time) * pxPerSec;
+          const x1 = playheadX - (nowSec - p1.time) * pxPerSec;
+          if (x1 < leftMargin) continue;
+
+          const y0 = semiToY(p0.semi);
+          const y1 = semiToY(p1.semi);
+
+          ctx2d.strokeStyle = p1.status === 'green' ? '#059669' : p1.status === 'amber' ? '#DB2777' : '#5B21B6';
+          ctx2d.lineWidth = 4;
+          ctx2d.lineCap = 'round';
+          ctx2d.beginPath();
+          ctx2d.moveTo(Math.max(leftMargin, x0), y0);
+          ctx2d.lineTo(x1, y1);
+          ctx2d.stroke();
+        }
+
+        const last = state.pitchHistory[state.pitchHistory.length - 1];
+        if (nowSec - last.time < 0.15) {
+          const ly = semiToY(last.semi);
+          ctx2d.save();
+          ctx2d.shadowBlur = 12;
+          ctx2d.shadowColor = last.status === 'green' ? '#059669' : '#DB2777';
+          ctx2d.fillStyle = last.status === 'green' ? '#059669' : last.status === 'amber' ? '#DB2777' : '#5B21B6';
+          ctx2d.beginPath();
+          ctx2d.arc(playheadX, ly, 6.5, 0, Math.PI * 2);
+          ctx2d.fill();
+          ctx2d.restore();
+        }
+      }
+
+      requestAnimationFrame(updatePitchAndCanvas);
+    }
+
+    function updatePitchHUD(nearestSemi, hz, cents) {
+      const mod = ((nearestSemi % 12) + 12) % 12;
+      document.getElementById('hud-swara-circle').textContent = formatSwaraLabel(nearestSemi);
+      document.getElementById('hud-swara-name').textContent = SWARA_FULL[mod];
+      document.getElementById('hud-hz').textContent = `${hz.toFixed(1)} Hz`;
+      document.getElementById('hud-cents-val').textContent = `${cents > 0 ? '+' : ''}${cents} ¢`;
+
+      const clamped = Math.max(-50, Math.min(50, cents));
+      const pctPos = 50 + clamped;
+      const needle = document.getElementById('hud-cents-needle');
+      needle.style.left = `calc(${pctPos}% - 5px)`;
+      needle.className = `absolute top-0 bottom-0 w-2.5 rounded-full transition-all duration-75 ${
+        Math.abs(cents) <= 20 ? 'bg-emerald-500' : Math.abs(cents) <= 38 ? 'bg-blush-500' : 'bg-lavender-600'
+      }`;
+
+      if (state.accuracySamples > 0) {
+        const acc = Math.round((state.accuracyHits / state.accuracySamples) * 100);
+        document.getElementById('hud-accuracy').textContent = `${acc}%`;
+        const badge = document.getElementById('hud-status-badge');
+        if (acc >= 88) {
+          badge.textContent = 'Star Singer! ⭐';
+          badge.className = 'text-[10px] px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 font-bold';
+        } else if (acc >= 70) {
+          badge.textContent = 'Superb, Adhya! ✨';
+          badge.className = 'text-[10px] px-2 py-0.5 rounded-full bg-blush-100 text-blush-600 font-bold';
+        } else {
+          badge.textContent = 'Sweet Sur! 🌸';
+          badge.className = 'text-[10px] px-2 py-0.5 rounded-full bg-lavender-100 text-lavender-600 font-bold';
+        }
+      }
+    }
+
+    // ---------- 6. VIRTUAL HARMONIUM ----------
+    function renderHarmonium() {
+      const container = document.getElementById('harmonium-keys');
+      container.innerHTML = '';
+
+      const startSemi = -5;
+      const endSemi = 19;
+      const blackOffsets = [1, 3, 6, 8, 10];
+
+      const keys = [];
+      for (let s = startSemi; s <= endSemi; s++) {
+        const absNote = ((state.saSemitone + s) % 12 + 12) % 12;
+        const isBlack = blackOffsets.includes(absNote);
+        keys.push({ semi: s, absNote, isBlack, swara: formatSwaraLabel(s), western: NOTE_NAMES[absNote] });
+      }
+
+      const whiteKeys = keys.filter(k => !k.isBlack);
+      const whiteWidthPct = 100 / whiteKeys.length;
+
+      let whiteIndex = 0;
+      keys.forEach((k) => {
+        if (!k.isBlack) {
+          const el = document.createElement('button');
+          el.className = 'key-white relative flex flex-col justify-end items-center pb-2.5 h-full focus:outline-none';
+          el.style.width = `${whiteWidthPct}%`;
+          el.dataset.semi = k.semi;
+          el.innerHTML = `
+            <span class="text-xs sm:text-sm font-bold ${k.semi === 0 || k.semi === 12 ? 'text-blush-700' : 'text-plum-950'}">${k.swara}</span>
+            <span class="text-[10px] text-plum-800 font-mono font-bold mt-0.5">${k.western}</span>
+          `;
+          bindHarmoniumKeyEvents(el, k.semi, k.swara);
+          container.appendChild(el);
+          k.whiteIdx = whiteIndex++;
+        } else {
+          k.whiteIdx = whiteIndex;
+        }
+      });
+
+      keys.forEach((k) => {
+        if (k.isBlack) {
+          const el = document.createElement('button');
+          el.className = 'key-black absolute top-3 z-10 flex flex-col justify-end items-center pb-2 h-[60%] focus:outline-none';
+          const bw = whiteWidthPct * 0.64;
+          el.style.width = `${bw}%`;
+          el.style.left = `calc(${k.whiteIdx * whiteWidthPct}% - ${bw / 2}% + 2px)`;
+          el.dataset.semi = k.semi;
+          el.innerHTML = `
+            <span class="text-[11px] font-bold ${k.semi === 0 || k.semi === 12 ? 'text-blush-300' : 'text-lavender-50'}">${k.swara}</span>
+            <span class="text-[9px] text-blush-200 font-mono">${k.western}</span>
+          `;
+          bindHarmoniumKeyEvents(el, k.semi, k.swara);
+          container.appendChild(el);
+        }
+      });
+
+      document.getElementById('harmonium-sa-label').textContent = state.saLabel;
+    }
+
+    function playHarmoniumNote(semi, label, el) {
+      ensureAudioContext();
+      if (state.activeHarmoniumNodes.has(semi)) return;
+      const voice = createReedVoice(semitoneToHz(semi), 0.24);
+      state.activeHarmoniumNodes.set(semi, { voice, el });
+      if (el) el.classList.add('active');
+      document.getElementById('harmonium-active-note').textContent = `${label} (${semitoneToHz(semi).toFixed(1)} Hz)`;
+    }
+
+    function stopHarmoniumNote(semi) {
+      if (state.harmoniumSustain) return;
+      const entry = state.activeHarmoniumNodes.get(semi);
+      if (entry) {
+        entry.voice.stop();
+        if (entry.el) entry.el.classList.remove('active');
+        state.activeHarmoniumNodes.delete(semi);
+      }
+    }
+
+    function silenceAllHarmonium() {
+      state.activeHarmoniumNodes.forEach(({ voice, el }) => {
+        voice.stop();
+        if (el) el.classList.remove('active');
+      });
+      state.activeHarmoniumNodes.clear();
+      document.getElementById('harmonium-active-note').textContent = '--';
+    }
+
+    function bindHarmoniumKeyEvents(el, semi, label) {
+      const start = (e) => { e.preventDefault(); playHarmoniumNote(semi, label, el); };
+      const end = (e) => { e.preventDefault(); stopHarmoniumNote(semi); };
+      el.addEventListener('mousedown', start);
+      el.addEventListener('mouseup', end);
+      el.addEventListener('mouseleave', end);
+      el.addEventListener('touchstart', start, { passive: false });
+      el.addEventListener('touchend', end, { passive: false });
+    }
+
+    const KEY_MAP = { a: 0, w: 1, s: 2, e: 3, d: 4, f: 5, t: 6, g: 7, y: 8, h: 9, u: 10, j: 11, k: 12 };
+    window.addEventListener('keydown', (e) => {
+      if (e.repeat || e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
+      const semi = KEY_MAP[e.key.toLowerCase()];
+      if (semi !== undefined) {
+        const el = document.querySelector(`#harmonium-keys button[data-semi="${semi}"]`);
+        playHarmoniumNote(semi, formatSwaraLabel(semi), el);
+      }
+    });
+    window.addEventListener('keyup', (e) => {
+      const semi = KEY_MAP[e.key.toLowerCase()];
+      if (semi !== undefined) stopHarmoniumNote(semi);
+    });
+
+    // ---------- 7. UI RENDERING & SYNC ----------
+    function renderExerciseList() {
+      const container = document.getElementById('exercise-list');
+      container.innerHTML = '';
+      const filtered = EXERCISES.filter(e => e.category === state.currentCategory);
+
+      filtered.forEach(ex => {
+        const isSelected = ex.id === state.selectedExerciseId;
+        const best = state.progress.bestScores[ex.id];
+        const btn = document.createElement('button');
+        btn.className = `w-full text-left p-3 rounded-2xl border transition flex items-center justify-between gap-2 ${
+          isSelected
+            ? 'bg-blush-200 border-blush-600 shadow-sm'
+            : 'bg-lavender-200/80 border-lavender-400 hover:bg-lavender-200'
+        }`;
+        btn.innerHTML = `
+          <div class="min-w-0">
+            <div class="text-xs sm:text-sm font-bold ${isSelected ? 'text-blush-700' : 'text-plum-950'} truncate">${ex.title}</div>
+            <div class="text-[11px] text-plum-800 font-medium truncate">${ex.desc}</div>
+          </div>
+          ${best !== undefined ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-600 text-white shrink-0">${best}% ⭐</span>` : ''}
+        `;
+        btn.onclick = () => {
+          state.selectedExerciseId = ex.id;
+          stopSession(false);
+          renderExerciseList();
+          renderExerciseDetails();
+        };
+        container.appendChild(btn);
+      });
+    }
+
+    function renderExerciseDetails() {
+      const ex = getSelectedExercise();
+      document.getElementById('info-title').textContent = ex.title;
+      document.getElementById('info-desc').textContent = ex.desc;
+      document.getElementById('info-tag').textContent =
+        ex.category === 'sadhana' ? 'Swar Sadhana' : ex.category === 'alankar' ? 'Alankar' : 'Raga';
+
+      const ragaMeta = document.getElementById('raga-meta-grid');
+      if (ex.category === 'raga') {
+        ragaMeta.classList.remove('hidden');
+        ragaMeta.classList.add('grid');
+        document.getElementById('meta-thaat').textContent = ex.thaat;
+        document.getElementById('meta-time').textContent = ex.time;
+        document.getElementById('meta-vadi').textContent = ex.vadi;
+        document.getElementById('meta-pakad').textContent = ex.pakad;
+      } else {
+        ragaMeta.classList.add('hidden');
+        ragaMeta.classList.remove('grid');
+      }
+
+      const strip = document.getElementById('notation-strip');
+      strip.innerHTML = '';
+      ex.notes.forEach((n, idx) => {
+        const chip = document.createElement('span');
+        chip.id = `note-chip-${idx}`;
+        chip.className = 'px-2.5 py-1 rounded-xl text-xs font-bold font-mono bg-lavender-200 border border-lavender-400 text-plum-950 transition-all';
+        chip.textContent = formatSwaraLabel(n.semi);
+        strip.appendChild(chip);
+      });
+    }
+
+    function highlightNotationNote(idx) {
+      if (state.activeNoteIdx >= 0) {
+        const prev = document.getElementById(`note-chip-${state.activeNoteIdx}`);
+        if (prev) prev.className = 'px-2.5 py-1 rounded-xl text-xs font-bold font-mono bg-lavender-200 border border-lavender-400 text-plum-950 transition-all';
+      }
+      state.activeNoteIdx = idx;
+      if (idx >= 0) {
+        const curr = document.getElementById(`note-chip-${idx}`);
+        if (curr) curr.className = 'px-2.5 py-1 rounded-xl text-xs font-bold font-mono bg-gradient-to-r from-blush-600 to-lavender-700 text-white scale-110 shadow-sm transition-all';
+      }
+    }
+
+    function renderMatraGrid() {
+      const taal = TAALS[state.tablaTaal];
+      document.getElementById('taal-name-display').textContent = taal.name;
+      const grid = document.getElementById('matra-grid');
+      grid.className = `grid gap-2 ${taal.cols === 3 ? 'grid-cols-3' : 'grid-cols-4'}`;
+      grid.innerHTML = '';
+
+      taal.matras.forEach((m, idx) => {
+        const cell = document.createElement('div');
+        cell.id = `matra-cell-${idx}`;
+        cell.className = 'bg-lavender-100 rounded-2xl p-2 text-center border border-lavender-400 transition-all';
+        cell.innerHTML = `
+          <div class="flex justify-between items-center text-[10px] font-bold">
+            <span class="text-plum-800">${idx + 1}</span>
+            <span class="${m.mark === 'X' ? 'text-blush-700' : m.mark === '0' ? 'text-plum-800' : 'text-lavender-700'}">${m.mark}</span>
+          </div>
+          <div class="text-sm font-bold text-plum-950 mt-0.5">${m.bol}</div>
+        `;
+        grid.appendChild(cell);
+      });
+    }
+
+    function highlightMatra(idx) {
+      const taal = TAALS[state.tablaTaal];
+      taal.matras.forEach((_, i) => {
+        const el = document.getElementById(`matra-cell-${i}`);
+        if (!el) return;
+        if (i === idx) {
+          el.className = 'bg-gradient-to-br from-blush-600 to-lavender-700 text-white rounded-2xl p-2 text-center border border-blush-600 shadow-md scale-105 transition-all';
+          el.querySelectorAll('span, div').forEach(c => c.classList.add('!text-white'));
+        } else {
+          el.className = 'bg-lavender-100 rounded-2xl p-2 text-center border border-lavender-400 transition-all';
+          el.querySelectorAll('span, div').forEach(c => c.classList.remove('!text-white'));
+        }
+      });
+    }
+
+    function highlightTanpuraString(idx) {
+      for (let i = 0; i < 4; i++) {
+        const el = document.getElementById(`t-str-${i}`);
+        if (!el) continue;
+        const bar = el.querySelector('.string-bar');
+        if (i === idx) {
+          el.classList.add('border-blush-400', 'bg-blush-50', 'shadow-sm');
+          bar.classList.remove('bg-lavender-100');
+          bar.classList.add('bg-blush-500');
+        } else {
+          el.classList.remove('border-blush-400', 'bg-blush-50', 'shadow-sm');
+          bar.classList.add('bg-lavender-100');
+          bar.classList.remove('bg-blush-500');
+        }
+      }
+    }
+
+    function updateTanpuraUI() {
+      const active = state.tanpuraRunning;
+      document.getElementById('tanpura-play-icon').textContent = active ? '⏹' : '▶';
+      document.getElementById('tanpura-play-label').textContent = active ? 'Stop Drone' : 'Start Drone';
+      document.getElementById('mini-tanpura-dot').className = `w-2.5 h-2.5 rounded-full ${active ? 'bg-lavender-600 animate-pulse' : 'bg-lavender-200'}`;
+    }
+
+    function updateTablaUI() {
+      const active = state.tablaRunning;
+      document.getElementById('tabla-play-icon').textContent = active ? '⏹' : '▶';
+      document.getElementById('tabla-play-label').textContent = active ? 'Stop Tabla' : 'Start Tabla';
+      document.getElementById('mini-tabla-dot').className = `w-2.5 h-2.5 rounded-full ${active ? 'bg-blush-500 animate-pulse' : 'bg-blush-200'}`;
+    }
+
+    function updateGlobalShrutiUI() {
+      const hz = getSaHz();
+      document.getElementById('sa-hz-badge').textContent = `Sa = ${hz.toFixed(1)} Hz`;
+      renderHarmonium();
+    }
+
+    // ---------- 8. PROGRESS & LOCALSTORAGE ----------
+    function loadProgress() {
+      try {
+        const saved = JSON.parse(localStorage.getItem('adhyas_riyaz_progress_v1'));
+        if (saved) {
+          state.progress = { ...state.progress, ...saved };
+          const today = new Date().toDateString();
+          if (state.progress.lastDate !== today) {
+            const yesterday = new Date(Date.now() - 86400000).toDateString();
+            state.progress.streak = (state.progress.lastDate === yesterday) ? state.progress.streak + 1 : 1;
+            state.progress.lastDate = today;
+            saveProgress();
+          }
+        }
+      } catch (e) {}
+      renderProgressTab();
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem('adhyas_riyaz_progress_v1', JSON.stringify(state.progress));
+      } catch (e) {}
+    }
+
+    function recordExerciseScore(exId, score) {
+      const prev = state.progress.bestScores[exId] || 0;
+      if (score > prev) {
+        state.progress.bestScores[exId] = score;
+        saveProgress();
+        showToast(`Superb, Adhya! New best score: ${score}% ⭐`, 'emerald');
+        renderExerciseList();
+        renderProgressTab();
+      }
+    }
+
+    function renderProgressTab() {
+      const totalMins = Math.floor(state.progress.totalSeconds / 60);
+      document.getElementById('stat-total-time').textContent = `${totalMins} min`;
+      document.getElementById('stat-streak').textContent = `${state.progress.streak} Day${state.progress.streak > 1 ? 's' : ''} ⭐`;
+      document.getElementById('header-streak').textContent = state.progress.streak;
+
+      const scores = Object.values(state.progress.bestScores);
+      document.getElementById('stat-completed').textContent = scores.length;
+      document.getElementById('stat-avg-acc').textContent = scores.length
+        ? `${Math.round(scores.reduce((a, b) => a + b, 0) / scores.length)}%`
+        : '--%';
+
+      // Daily Plan Checklist (Check + Remove)
+      const planList = document.getElementById('daily-plan-list');
+      planList.innerHTML = '';
+      state.progress.dailyPlan.forEach((item, idx) => {
+        const row = document.createElement('div');
+        row.className = `flex items-center justify-between gap-2 p-3 rounded-2xl border transition ${
+          item.done ? 'bg-emerald-100/80 border-emerald-400 text-plum-800/70 line-through' : 'bg-lavender-200 border-lavender-400 text-plum-950 hover:bg-blush-200/70'
+        }`;
+        row.innerHTML = `
+          <label class="flex items-center gap-2.5 cursor-pointer flex-1 min-w-0">
+            <input type="checkbox" ${item.done ? 'checked' : ''} class="accent-blush-600 w-4 h-4 rounded cursor-pointer shrink-0" />
+            <span class="text-xs sm:text-sm font-bold truncate">${item.text}</span>
+          </label>
+          <button type="button" title="Remove task" class="remove-task-btn text-xs text-blush-700 hover:text-blush-600 font-bold px-1.5">✕</button>
+        `;
+        row.querySelector('input').onchange = (e) => {
+          state.progress.dailyPlan[idx].done = e.target.checked;
+          saveProgress();
+          renderProgressTab();
+        };
+        row.querySelector('.remove-task-btn').onclick = () => {
+          state.progress.dailyPlan.splice(idx, 1);
+          saveProgress();
+          renderProgressTab();
+        };
+        planList.appendChild(row);
+      });
+
+      // Best Scores Table
+      const scoresDiv = document.getElementById('scores-table');
+      scoresDiv.innerHTML = '';
+      EXERCISES.forEach(ex => {
+        const sc = state.progress.bestScores[ex.id];
+        const row = document.createElement('div');
+        row.className = 'py-2.5 flex items-center justify-between text-xs sm:text-sm';
+        row.innerHTML = `
+          <div>
+            <span class="font-bold text-plum-950">${ex.title}</span>
+            <span class="ml-2 text-[10px] uppercase px-2 py-0.5 rounded-full bg-lavender-200 text-plum-900 border border-lavender-400 font-bold">${ex.category}</span>
+          </div>
+          <span class="font-mono font-bold ${sc ? 'text-emerald-700' : 'text-plum-800/60'}">
+            ${sc !== undefined ? sc + '% ⭐' : 'Not attempted'}
+          </span>
+        `;
+        scoresDiv.appendChild(row);
+      });
+    }
+
+    function showToast(msg, tone = 'pink') {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const colors = tone === 'emerald'
+        ? 'bg-emerald-600 text-white'
+        : 'bg-gradient-to-r from-blush-500 to-lavender-600 text-white';
+      el.className = `${colors} px-4 py-2.5 rounded-2xl shadow-lg text-xs sm:text-sm font-bold pointer-events-auto transition-all`;
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        setTimeout(() => el.remove(), 300);
+      }, 3200);
+    }
+
+    setInterval(() => {
+      if (state.isPracticing || state.isListening || state.tanpuraRunning) {
+        state.sessionSecondsToday++;
+        state.progress.totalSeconds++;
+        const m = String(Math.floor(state.sessionSecondsToday / 60)).padStart(2, '0');
+        const s = String(state.sessionSecondsToday % 60).padStart(2, '0');
+        document.getElementById('header-timer').textContent = `${m}:${s}`;
+        if (state.sessionSecondsToday % 15 === 0) {
+          saveProgress();
+          document.getElementById('stat-total-time').textContent = `${Math.floor(state.progress.totalSeconds / 60)} min`;
+        }
+      }
+    }, 1000);
+
+    // ---------- 9. EVENT LISTENERS & INITIALIZATION ----------
+    function initEventListeners() {
+      // Optional Change Photo Handler (persisted to localStorage)
+      const savedPhoto = localStorage.getItem('adhyas_riyaz_custom_photo');
+      if (savedPhoto) {
+        document.getElementById('header-adhya-photo').src = savedPhoto;
+        document.getElementById('modal-adhya-photo').src = savedPhoto;
+      }
+      document.getElementById('change-photo-input').addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const dataUrl = ev.target.result;
+          document.getElementById('header-adhya-photo').src = dataUrl;
+          document.getElementById('modal-adhya-photo').src = dataUrl;
+          try { localStorage.setItem('adhyas_riyaz_custom_photo', dataUrl); } catch (err) {}
+          showToast("Updated Adhya's portrait! 💖", 'pink');
+        };
+        reader.readAsDataURL(file);
+      });
+
+      // Bubbly Pill Tabs
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const tab = btn.dataset.tab;
+          document.querySelectorAll('.nav-tab').forEach(b => {
+            b.className = 'nav-tab px-4 py-2 rounded-full text-xs sm:text-sm font-bold text-plum-900 hover:bg-lavender-100 whitespace-nowrap transition';
+          });
+          btn.className = 'nav-tab px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-gradient-to-r from-blush-600 to-lavender-700 text-white shadow-sm whitespace-nowrap transition';
+
+          document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+          document.getElementById(`tab-${tab}`).classList.remove('hidden');
+          if (tab === 'studio') resizeCanvas();
+        });
+      });
+
+      // Global Shruti Selector (C3 to B4)
+      document.getElementById('global-shruti').addEventListener('change', (e) => {
+        const parsed = parseScaleValue(e.target.value);
+        state.saSemitone = parsed.semitone;
+        state.octave = parsed.octave;
+        state.saLabel = parsed.label;
+        updateGlobalShrutiUI();
+      });
+
+      // Category Filter Buttons
+      document.querySelectorAll('.cat-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.currentCategory = btn.dataset.cat;
+          document.querySelectorAll('.cat-btn').forEach(b => {
+            b.className = 'cat-btn flex-1 py-1.5 text-xs font-bold rounded-xl text-plum-900 hover:bg-lavender-100 transition';
+          });
+          btn.className = 'cat-btn flex-1 py-1.5 text-xs font-bold rounded-xl bg-gradient-to-r from-blush-600 to-lavender-700 text-white shadow-sm transition';
+          const first = EXERCISES.find(e => e.category === state.currentCategory);
+          if (first) state.selectedExerciseId = first.id;
+          stopSession(false);
+          renderExerciseList();
+          renderExerciseDetails();
+        });
+      });
+
+      // Studio Playback Buttons
+      document.getElementById('btn-listen').addEventListener('click', () => startSession('listen'));
+      document.getElementById('btn-practice').addEventListener('click', () => startSession('practice'));
+      document.getElementById('btn-stop').addEventListener('click', () => stopSession(true));
+
+      document.getElementById('studio-bpm').addEventListener('input', (e) => {
+        const bpm = parseInt(e.target.value, 10);
+        state.studioBpm = bpm;
+        document.getElementById('bpm-display').textContent = `${bpm} BPM`;
+        const laya = bpm < 70 ? 'Vilambit Laya' : bpm <= 125 ? 'Madhya Laya' : 'Drut Laya';
+        document.getElementById('laya-badge').textContent = laya;
+      });
+
+      document.getElementById('virtual-voice-toggle').addEventListener('change', (e) => {
+        state.virtualVoiceEnabled = e.target.checked;
+        document.getElementById('virtual-voice-controls').classList.toggle('hidden', !e.target.checked);
+      });
+      document.getElementById('virtual-pitch-slider').addEventListener('input', (e) => {
+        state.virtualSemitone = parseFloat(e.target.value);
+      });
+
+      // Tanpura Controls
+      const toggleTanpura = () => state.tanpuraRunning ? stopTanpura() : startTanpura();
+      document.getElementById('tanpura-toggle-btn').addEventListener('click', toggleTanpura);
+      document.getElementById('mini-tanpura-btn').addEventListener('click', toggleTanpura);
+
+      document.querySelectorAll('.tanpura-tuning-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.tanpuraTuning = btn.dataset.tuning;
+          document.getElementById('t-str-0-label').textContent = state.tanpuraTuning;
+          document.querySelectorAll('.tanpura-tuning-btn').forEach(b => {
+            b.className = 'tanpura-tuning-btn py-2 rounded-2xl text-xs font-bold bg-lavender-50 text-plum-900 border border-lavender-200 hover:bg-blush-50 transition';
+          });
+          btn.className = 'tanpura-tuning-btn py-2 rounded-2xl text-xs font-bold bg-gradient-to-r from-lavender-600 to-blush-500 text-white shadow-sm transition';
+        });
+      });
+
+      document.getElementById('tanpura-speed').addEventListener('input', (e) => {
+        state.tanpuraSpeed = parseFloat(e.target.value);
+        document.getElementById('tanpura-speed-val').textContent =
+          state.tanpuraSpeed < 0.75 ? 'Fast' : state.tanpuraSpeed > 1.1 ? 'Slow' : 'Medium';
+      });
+      document.getElementById('tanpura-vol').addEventListener('input', (e) => {
+        state.tanpuraVol = parseInt(e.target.value, 10) / 100;
+        document.getElementById('tanpura-vol-val').textContent = `${e.target.value}%`;
+      });
+
+      // Tabla Controls
+      const toggleTabla = () => state.tablaRunning ? stopTabla() : startTabla();
+      document.getElementById('tabla-toggle-btn').addEventListener('click', toggleTabla);
+      document.getElementById('mini-tabla-btn').addEventListener('click', toggleTabla);
+
+      document.querySelectorAll('.taal-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.tablaTaal = btn.dataset.taal;
+          state.tablaStep = 0;
+          document.querySelectorAll('.taal-btn').forEach(b => {
+            b.className = 'taal-btn py-2 px-2 rounded-2xl text-xs font-bold bg-lavender-50 text-plum-900 border border-lavender-200 hover:bg-blush-50 transition';
+          });
+          btn.className = 'taal-btn py-2 px-2 rounded-2xl text-xs font-bold bg-gradient-to-r from-blush-500 to-lavender-600 text-white shadow-sm transition';
+          renderMatraGrid();
+        });
+      });
+
+      document.getElementById('tabla-bpm').addEventListener('input', (e) => {
+        state.tablaBpm = parseInt(e.target.value, 10);
+        document.getElementById('tabla-bpm-val').textContent = `${state.tablaBpm} BPM`;
+      });
+      document.getElementById('tabla-vol').addEventListener('input', (e) => {
+        state.tablaVol = parseInt(e.target.value, 10) / 100;
+        document.getElementById('tabla-vol-val').textContent = `${e.target.value}%`;
+      });
+
+      // Harmonium Controls
+      document.getElementById('harmonium-sustain').addEventListener('change', (e) => {
+        state.harmoniumSustain = e.target.checked;
+        if (!state.harmoniumSustain) silenceAllHarmonium();
+      });
+      document.getElementById('harmonium-stop-all').addEventListener('click', silenceAllHarmonium);
+
+      // Daily Plan Add & Reset
+      document.getElementById('add-task-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const input = document.getElementById('new-task-input');
+        const text = input.value.trim();
+        if (!text) return;
+        state.progress.dailyPlan.push({ id: 'plan-' + Date.now(), text, done: false });
+        input.value = '';
+        saveProgress();
+        renderProgressTab();
+      });
+
+      document.getElementById('reset-daily-plan').addEventListener('click', () => {
+        state.progress.dailyPlan = JSON.parse(JSON.stringify(DAILY_PLAN_DEFAULT));
+        saveProgress();
+        renderProgressTab();
+      });
+
+      window.addEventListener('resize', resizeCanvas);
+    }
+
+    window.onload = () => {
+      loadProgress();
+      initEventListeners();
+      updateGlobalShrutiUI();
+      renderExerciseList();
+      renderExerciseDetails();
+      renderMatraGrid();
+      resizeCanvas();
+      requestAnimationFrame(updatePitchAndCanvas);
+    };
+  </script>
+</body>
+</html>
+```
